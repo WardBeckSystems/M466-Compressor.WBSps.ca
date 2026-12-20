@@ -163,7 +163,6 @@
       "view": "compressor",
       "archive": null,
       "from": null,
-      "homage": "CP159",
       "core": { "repo": "WardBeckSystems/Ward-Beck-Plugin-Core", "path": "inserts/src", "crate": "wbs-inserts" },
       "engine": { "plugin": "racks", "device": "M406K.*" },
       "io": { "in": "audio", "out": "audio" },
