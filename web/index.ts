@@ -11,6 +11,8 @@
  *   M406M  Meter, invented (beside its M406B): a tall VU reading as the M406B's VU / `GR` key, the `COMP` lamp
  *   M467   Noise Gate (1976): `THLD`, `ATTEN`, `RLS`, `COMP TIE`, the GATE lamp and the edgewise VU
  *   M466C / M466L / M466D  the M466 exploded (2026, new): its compressor, its limiter (VU, MAKEUP), its de-esser
+ *   M406K  McCURDY COMPRESSOR (2026, new): the homage to the McCurdy CP159; INPUT SENS, COMP/L 3 · 4 · 6 · 12 · L, ATTACK,
+ *          RELEASE, OUTPUT and the red `GR` bar
  *
  * Each module has its own file (M466.ts, M467.ts, M406B.ts …). The panel parts that they share are in kit.ts.
  *
@@ -49,15 +51,27 @@ const rack3: InsertFace[] = [
   ...[1, 2, 3].map((copyNumber) => ({ ...M466L, id: copyId('M466L', copyNumber) })),
   ...[1, 2, 3].map((copyNumber) => ({ ...M466D, id: copyId('M466D', copyNumber) })),
 ];
+/**
+ * Rack 4: four McCurdy compressors (M406K; build plan section 5, 2026-12-20: "the McCurdy compressor as a working module").
+ * Here only their ids: M406K.ts (the face, its look) loads when the rack is drawn (CompressorView.build). Why: this file is
+ * in the launch script (the DATA view lists the rack's ids), and the launch script has a size limit.
+ */
+const rack4: InsertFace[] = [1, 2, 3, 4].map((copyNumber) => ({ id: copyId('M406K', copyNumber), label: 'McCURDY COMPRESSOR', groups: [], rackBreak: copyNumber === 1 }));
 /** All the faces of the COMPRESSOR rack, in rack order. Why: the rack and the DATA view show the same modules. */
-export const COMPRESSOR_FACES: InsertFace[] = [...rack1, ...compressorAndMeter(1), ...rack2, ...compressorAndMeter(2), ...rack3];
+export const COMPRESSOR_FACES: InsertFace[] = [...rack1, ...compressorAndMeter(1), ...rack2, ...compressorAndMeter(2), ...rack3, ...rack4];
 
 /** The COMPRESSOR view. Why: src/app.ts builds each footer view through one class with `build()`. */
 export class CompressorView {
   constructor(private element: HTMLElement) {}
-  /** Draws the rack of COMPRESSOR_FACES in the view's element. Why: InsertRack draws and controls the modules. */
+  /**
+   * Draws the rack of COMPRESSOR_FACES in the view's element, once the M406K faces have loaded (each id of rack 4 gets
+   * the full face). Why: InsertRack draws and controls the modules; the McCurdy face is not in the launch script.
+   */
   build(): this {
-    new InsertRack(this.element, COMPRESSOR_FACES, 'DYN').build();
+    void import('./M406K').then(({ M406K }) => {
+      const faces = COMPRESSOR_FACES.map((face) => (face.id.startsWith('M406K') ? { ...M406K, id: face.id, rackBreak: face.rackBreak } : face));
+      new InsertRack(this.element, faces, 'DYN').build();
+    });
     return this;
   }
 }

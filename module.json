@@ -155,6 +155,27 @@
         "TURN THLD toward −20 for more.",
         "WATCH the DEESS lamp. It lights on S."
       ]
+    },
+    {
+      "model": "M406K",
+      "name": "McCURDY COMPRESSOR",
+      "does": "COMPRESSOR AND LIMITER, THE McCURDY CP159 HOMAGE",
+      "view": "compressor",
+      "archive": null,
+      "from": null,
+      "homage": "CP159",
+      "core": { "repo": "WardBeckSystems/Ward-Beck-Plugin-Core", "path": "inserts/src", "crate": "wbs-inserts" },
+      "engine": { "plugin": "racks", "device": "M406K.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
+        "PUSH the screw again to close it.",
+        "PUSH the clear key until it lights.",
+        "TURN INPUT SENS toward MAX for more.",
+        "TURN COMP/L to pick the ratio.",
+        "WATCH the red GR bar grow."
+      ]
     }
   ]
 }
