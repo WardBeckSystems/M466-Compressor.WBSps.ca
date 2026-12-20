@@ -1,7 +1,7 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The face of the M467 Noise Gate (1976|9) in the COMPRESSOR rack: THLD, ATTEN, RLS, COMP TIE, the GATE lamp and the
- * edgewise VU.
+ * The face of the M467 Noise Gate (1976|9) in the COMPRESSOR rack: `THLD`, `ATTEN`, `RLS`, `COMP TIE`, the GATE lamp and the
+ * edgewise VU (Volume Unit).
  *
  * Why a separate file: each module face has its own file. Used by: index.ts, src/modules/insert-faces.ts.
  */
@@ -11,13 +11,13 @@ import { across } from './kit';
 import { keyName } from '../../src/modules/insert-kit';
 
 /**
- * The M467 panel. The parts go from 3 to 46 mm on the 55.5 mm panel, so all move 3 mm across to the centre.
+ * The M467 panel. The parts go from 3 to 46 millimetres on the 55.5 millimetres panel, so all move 3 millimetres across to the centre.
  * Why: user, 2026-12-04: "center center that up".
  */
 const M467_PANEL: Panel = {
   w: 55.49, top: 196, bottom: 20,
   items: across([
-    // The edgewise VU on the output, and the COMP TIE keys (2 / 1 / OFF) next to it.
+    // The edgewise VU on the output, and the `COMP TIE` keys (2 / 1 / OFF) next to it.
     { kind: 'vu', at: [14.2, 152], w: 22, h: 80, meter: 'vu' }, // Larger than on the panel, to fill the space (user, 2026-12-03).
     { kind: 'text', at: [32.7, 174.6], s: 'COMP TIE', size: 2.3 },
     { kind: 'push', key: 'comp_tie', label: 'COMP TIE 2', at: [32.66, 165.47], d: 8.6, colour: 'white', value: 2 },
@@ -26,22 +26,22 @@ const M467_PANEL: Panel = {
     { kind: 'text', at: [43.5, 153.42], s: '1' },
     { kind: 'push', key: 'comp_tie', label: 'COMP TIE OFF', at: [32.74, 142.07], d: 8.6, colour: 'white', value: 0 },
     { kind: 'text', at: [44, 142.07], s: 'OFF', size: 2.2, down: true },
-    // Two columns, one on each side of the centre line: 16.5 and 39 mm of the 55.5 mm (user, 2026-12-04: "center all
-    // that stuff to the center line of the module"). These x values are before the 3 mm `across` below.
-    // The KEY level is above ATTEN (user, 2026-12-04: "a KEY level above the Atten"): the level of the key, −20 … +20 dB.
+    // Two columns, one on each side of the centre line: 16.5 and 39 millimetres of the 55.5 millimetres (user, 2026-12-04: "center all
+    // that stuff to the center line of the module"). These horizontal positions are before the 3 millimetres `across` below.
+    // The KEY level is above `ATTEN` (user, 2026-12-04: a KEY level above the attenuation knob): the level of the key, −20 … +20 decibels.
     { kind: 'knob', key: 'key_db', label: 'KEY', at: [36, 123], d: 10, min: -20, max: 20, step: 0.5, unit: 'dB', scale: [[-20, '-20'], [0, '0'], [20, '+20']] },
     { kind: 'text', at: [36, 111.2], s: 'KEY' },
-    // The GATE lamp, ATTEN (50 … 0), THLD and RLS.
+    // The GATE lamp, `ATTEN` (attenuation, 50 … 0), `THLD` (threshold) and `RLS` (release).
     { kind: 'led', label: 'GATE (open)', at: [13.5, 92], colour: 'green', meter: 'open', when: ['gate'] },
     { kind: 'text', at: [13.5, 85.6], s: 'GATE' },
     { kind: 'knob', key: 'atten_db', label: 'ATTEN', at: [36, 92], d: 12, min: 0, max: 50, step: 0.5, unit: 'dB', reverse: true, scale: [[50, '50'], [0, '0']] },
     { kind: 'text', at: [36, 80], s: 'ATTEN' },
     { kind: 'knob', key: 'thld_db', label: 'THLD', at: [13.5, 66], d: 12, min: -50, max: 0, step: 0.5, unit: 'dB', scale: [[-50, '-50'], [0, '0']] },
     { kind: 'text', at: [13.5, 53.2], s: 'THLD' },
-    // RLS is a little higher than the hole on the drawing, off the line of the NG key (user, 2026-12-04: "the Release can move up a bit").
+    // `RLS` is a little higher than the hole on the drawing, off the line of the NG key (user, 2026-12-04: "the Release can move up a bit").
     { kind: 'knob', key: 'rls_s', label: 'RLS', at: [36, 52], d: 12, min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] },
     { kind: 'text', at: [36, 40.4], s: 'RLS' },
-    // The red NG key, NNG letter over letter beside it (user, 2026-12-13: as the M466's EQ / INS and the M466L's LIM).
+    // The red NG key, NNG letter over letter beside it (user, 2026-12-13: as the M466's `EQ` / `INS` and the M466L's `LIM`).
     // Its lamp is on while the gate is in.
     keyName('NNG', [13.5, 26.9]),
     { kind: 'push', key: 'gate', label: 'NG (in / out)', at: [13.5, 26.9], d: 8.8, colour: 'red' },

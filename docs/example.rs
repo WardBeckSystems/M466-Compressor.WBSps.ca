@@ -4,12 +4,12 @@
 use wbs_m466::dsp::{Settings, M466};
 
 fn main() {
-    let mut m = M466::new(48000.0);
-    m.set(Settings { comp_thld_db: -10.0, slope: 3.0, ..Settings::default() });
-    let mut left: Vec<f32> = (0..48000).map(|i| 0.5 * (i as f32 * 0.1309).sin()).collect();
+    let mut compressor = M466::new(48000.0);
+    compressor.set(Settings { comp_thld_db: -10.0, slope: 3.0, ..Settings::default() });
+    let mut left: Vec<f32> = (0..48000).map(|sample_index| 0.5 * (sample_index as f32 * 0.1309).sin()).collect();
     let mut right = left.clone();
-    for (l, r) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
-        m.process(&mut [l, r]); // planar blocks, changed in place
+    for (left_block, right_block) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
+        compressor.process(&mut [left_block, right_block]); // planar blocks, changed in place
     }
-    println!("compressor {:.1} dB, limiter {:.1} dB", m.meters.comp_gr_db, m.meters.lim_gr_db);
+    println!("compressor {:.1} dB, limiter {:.1} dB", compressor.meters.comp_gr_db, compressor.meters.lim_gr_db);
 }
