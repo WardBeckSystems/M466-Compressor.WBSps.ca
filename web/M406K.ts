@@ -15,8 +15,9 @@
  * knobs: the face draws them itself (the panel knob's `body`). The DSP is Ward-Beck-Plugin-Core inserts
  * mccurdy_compressor.rs, in the Tap's racks.
  *
- * The photographs show a horizontal panel with the `GR` bar across the top; on the upright module of the rack the bar
- * runs down the right side, as the reference drawing has it.
+ * The photograph of a unit sold as "8996 Compressor Limiter" (2019) shows the panel lying on its side, its lettering read
+ * from the side: turned so that the lettering reads upright, `INPUT SENS.` is at the top and the `GR` bar runs down the
+ * right, as here.
  *
  * Why a separate file: each module face has its own file. index.ts loads it (and its look, M406K.css and M406K-look.ts)
  * when the COMPRESSOR rack is first drawn, not with the page. Used by: index.ts.
@@ -76,7 +77,7 @@ const M406K_PANEL: Panel = {
   w: WIDTH, ...PANEL_EDGES,
   items: [
     // INPUT SENS., its name above and right, as engraved
-    ...continuous('sens_db', 'INPUT SENS', SENSITIVITY_UP, 'yellow', 0, 30, 0.5, 'dB'),
+    ...continuous('sens_db', 'INPUT SENS.', SENSITIVITY_UP, 'yellow', 0, 30, 0.5, 'dB'),
     // COMP/L: five positions on the upper arc, 3 at ten o'clock to L at three
     { kind: 'knob', key: 'comp_l', label: 'COMP/L', at: [KNOBS_ACROSS, RATIO_UP], d: KNOB_DIAMETER, min: 0, max: 4, step: 1, ticks: 5, arc: [-45, 90], body: mcCurdyKnob('green'),
       fmt: (position) => ['3:1', '4:1', '6:1', '12:1', 'L (limit)'][Math.round(position)] ?? '', scale: [[0, '3'], [1, '4'], [2, '6'], [3, '12'], [4, 'L']] },
