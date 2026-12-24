@@ -13,6 +13,11 @@
 | **M466D De-esser** | THE DE-ESSER OF THE M466 | [#compressor-3](https://xtm.wbsps.ca/#compressor-3) | new; from [M466](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
 <!-- /made:top -->
 
+**About the number M466C.** The archive also holds a real Ward-Beck module numbered
+[M466C](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466C-Limiter-Compressor-Module) (1976, limiter and compressor).
+The **M466C Compressor** below is not that module: it is a new face with the compressor section of the
+[M466](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module) alone.
+
 The COMPRESSOR bucket of the Ward-Beck XTM. It holds the Ward-Beck dynamics modules as inserts on the inputs of the
 router. In the chain of an input, they come after the modules of the FILTERS bucket.
 
