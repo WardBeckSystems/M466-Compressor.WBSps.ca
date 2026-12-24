@@ -12,7 +12,7 @@
  */
 
 import type { InsertFace, Panel, PanelItem } from '../../src/modules/insert-rack';
-import { inY } from '../../src/modules/insert-kit';
+import { inRowHeight } from '../../src/modules/insert-kit';
 
 /**
  * The layout of the three panels, on the panel of the M467 (user, 2026-12-09: "the 466 L C D need the meter in the
@@ -25,7 +25,7 @@ import { inY } from '../../src/modules/insert-kit';
  */
 const WIDTH = 55.49, LEFT = 16.5, RIGHT = 39;
 const PANEL_EDGES = { top: 196, bottom: 20 };
-const FOOT = inY(PANEL_EDGES);
+const FOOT = inRowHeight(PANEL_EDGES);
 /** The VU, where the M467 has it. Why: all three panels show it in the same place. */
 const vu: PanelItem = { kind: 'vu', at: [17.2, 152], w: 22, h: 80, meter: 'vu' };
 /** Makes the bottom row: the name, the red key, a wire and lamp `lamp`. Why: all three panels have it. */

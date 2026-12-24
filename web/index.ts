@@ -25,7 +25,7 @@ import { InsertRack, type InsertFace } from '../../src/modules/insert-rack';
 import { M466 } from './M466';
 import { M467 } from './M467';
 import { M406B } from './M406B';
-import { m466m } from './M466M';
+import { makeCompressorMeterFace } from './M466M';
 import { meterBesideCompressor } from './M406M';
 import { M466L, M466D, M466C } from './M466parts';
 
@@ -40,7 +40,7 @@ const copyId = (id: string, copyNumber: number) => (copyNumber === 1 ? id : `${i
  * Rack 1: four M466, each with its M466M meter next to it (user, 2026-12-06: "an M467 stripped of all the gate stuff
  * … duplicated as the M466 Meter and bus selector"). Why: racks of ten (user, 2026-12-06).
  */
-const rack1 = [1, 2, 3, 4].flatMap((copyNumber): InsertFace[] => [{ ...M466, id: copyId('M466', copyNumber) }, m466m(copyId('M466', copyNumber))]);
+const rack1 = [1, 2, 3, 4].flatMap((copyNumber): InsertFace[] => [{ ...M466, id: copyId('M466', copyNumber) }, makeCompressorMeterFace(copyId('M466', copyNumber))]);
 /** Rack 2: four M466, each with its M467 gate. Why: racks of ten (user, 2026-12-06). */
 const rack2 = [5, 6, 7, 8].flatMap((copyNumber): InsertFace[] => [{ ...M466, id: copyId('M466', copyNumber), rackBreak: copyNumber === 5 }, { ...M467, id: copyId('M467', copyNumber) }]);
 /** Gives M406B copy `copyNumber` and its M406M meter. Why: racks 1 and 2 end with this pair (user, 2026-12-06: "a M406M meter that goes right beside the M406B"). */

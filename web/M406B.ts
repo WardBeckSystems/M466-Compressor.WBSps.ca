@@ -46,8 +46,8 @@ const M406B_PANEL: Panel = {
     stepSwitch('slope', 'COMPRESSION', SLOPE, SAY_SLOPE, [20.35, 108], 15, { wing: true }),
     // The VU (Volume Unit) / `GR` key is on the M406M, the meter that it switches (user, 2026-12-09: the VU / gain reduction button moves to the M406M).
     { kind: 'text', at: [20.35, +(RECOVERY_AT[1] + RECOVERY_LEGEND_RADIUS + 4).toFixed(2)], s: 'RECOVERY', size: 2.6 },
-    stepSwitch('recovery', 'RECOVERY', RECOVERY, SAY_RECOVERY, RECOVERY_AT, RECOVERY_DIAMETER, { wing: true, arc: [-66, 66], scaleR: RECOVERY_LEGEND_RADIUS }),
-    stepSwitch('de_ess', 'DE-ESS dB', SIBILANCE, SIBILANCE.map((legend) => `${legend} dB`), RECOVERY_AT, +(0.523 * RECOVERY_DIAMETER).toFixed(2), { onRing: true, arc: [114, 246], scaleR: RECOVERY_LEGEND_RADIUS }),
+    stepSwitch('recovery', 'RECOVERY', RECOVERY, SAY_RECOVERY, RECOVERY_AT, RECOVERY_DIAMETER, { wing: true, arc: [-66, 66], scaleRadius: RECOVERY_LEGEND_RADIUS }),
+    stepSwitch('de_ess', 'DE-ESS dB', SIBILANCE, SIBILANCE.map((legend) => `${legend} dB`), RECOVERY_AT, +(0.523 * RECOVERY_DIAMETER).toFixed(2), { onRing: true, arc: [114, 246], scaleRadius: RECOVERY_LEGEND_RADIUS }),
     { kind: 'text', at: [20.35, +(RECOVERY_AT[1] - RECOVERY_LEGEND_RADIUS - 4).toFixed(2)], s: 'DE-ESS', size: 2.6 },
     // The lamp left, the key right, as on the module (its photograph); above the tape of the M406M, which spans the seam.
     { kind: 'led', label: 'INSERT', at: [10, 43], colour: 'red', meter: 'lamp', when: ['insert'] },
@@ -60,14 +60,14 @@ const M406B_PANEL: Panel = {
 export const M406B: InsertFace = {
   id: 'M406B', label: 'Comp / De-ess', panel: M406B_PANEL,
   groups: [
-    { title: 'THRESHOLD', ctls: [{ kind: 'steps', key: 'threshold', label: 'dBm', legends: SAY_THRESHOLD }] },
-    { title: 'COMPRESSION', ctls: [
+    { title: 'THRESHOLD', controls: [{ kind: 'steps', key: 'threshold', label: 'dBm', legends: SAY_THRESHOLD }] },
+    { title: 'COMPRESSION', controls: [
       { kind: 'steps', key: 'slope', label: 'ratio', legends: SAY_SLOPE },
     ] },
-    { title: 'RECOVERY', ctls: [
+    { title: 'RECOVERY', controls: [
       { kind: 'steps', key: 'recovery', label: 's', legends: SAY_RECOVERY },
       { kind: 'steps', key: 'de_ess', label: 'DE-ESS', legends: SIBILANCE },
     ] },
-    { title: 'INSERT', ctls: [{ kind: 'key', key: 'insert', label: 'IN' }] },
+    { title: 'INSERT', controls: [{ kind: 'key', key: 'insert', label: 'IN' }] },
   ],
 };

@@ -107,7 +107,7 @@ export const M406K: InsertFace = {
   groups: [],
   panel: M406K_PANEL,
   // the DSP's defaults, so the idle face shows them
-  init: { insert: true, sens_db: 12, comp_l: 1, attack_ms: 5, release_ms: 300, output_db: 0 },
+  initial: { insert: true, sens_db: 12, comp_l: 1, attack_ms: 5, release_ms: 300, output_db: 0 },
   html: () => {
     if (!lookLoaded) { lookLoaded = true; installLook(); }
     return { gr: meterHtml(), badge: badgeHtml() };

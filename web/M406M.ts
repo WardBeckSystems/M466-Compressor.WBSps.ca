@@ -46,7 +46,7 @@ const M406M_PANEL: Panel = {
 /** Makes the M406M for M406B `of` (M406B → M406M, M406B.2 → M406M.2). Why: index.ts puts one next to each M406B. */
 export const meterBesideCompressor = (of: string): InsertFace => ({
   id: of.replace('M406B', 'M406M'), label: 'CP ON', groups: [], panel: M406M_PANEL, follows: of, local: { cp_on: true, cal: -20, gr_scale: 1 },
-  tapes: meterTapes, tapeMax: 48,
+  tapes: meterTapes, tapeMaximum: 48,
   html: () => ({ tape: maskingTape(meterTapes, of.replace('M406B', 'M406M'), '', { cls: 'ir-tape ir-tape-4' }) }),
   meters: (live, local) => {
     const gainReduction = (live?.meters.gr_db as number) || 0;

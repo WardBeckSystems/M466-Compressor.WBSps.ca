@@ -529,7 +529,7 @@ Insert id: `M466`, `M467`, `M406B`, `M466C`, `M466L` and `M466D`, in the list `M
 | `const M406B` | [web/M406B.ts](web/M406B.ts) | The M406B face. |
 | `const m406m` | [web/M406M.ts](web/M406M.ts) | Makes the M406M for M406B `of` (M406B → M406M, M406B.2 → M406M.2). |
 | `const M466` | [web/M466.ts](web/M466.ts) | The M466 takes a KEY (XTM.WBSps.ca#133): a second receiver above the module, the flow its detector hears (default: itself). |
-| `const m466m` | [web/M466M.ts](web/M466M.ts) | Makes the M466M for M466 `of` (M466 → M466M, M466.2 → M466M.2). |
+| `const makeCompressorMeterFace` | [web/M466M.ts](web/M466M.ts) | Makes the M466M for M466 `of` (M466 → M466M, M466.2 → M466M.2). |
 | `const M466L` | [web/M466parts.ts](web/M466parts.ts) | The limiter and the compressor take the M466's KEY (XTM#133); the de-esser hears its own sibilance only. |
 | `const M466D` | [web/M466parts.ts](web/M466parts.ts) | – |
 | `const M466C` | [web/M466parts.ts](web/M466parts.ts) | – |
@@ -637,7 +637,7 @@ line of the module.
 | `web/index.ts` | The three buckets (`COMPRESSOR_FACES`) and `CompressorView` |
 | `web/kit.ts` | `across`: moves the parts of a panel across |
 | `web/M466.ts` | The M466 face |
-| `web/M466M.ts` | The M466M meter face (`m466m`) |
+| `web/M466M.ts` | The M466M meter face (`makeCompressorMeterFace`) |
 | `web/M467.ts` | The M467 face |
 | `web/M406B.ts` | The M406B face |
 | `web/M406M.ts` | The M406M meter face (`m406m`) |
@@ -646,7 +646,7 @@ line of the module.
 | `test/module-test.json` | The view, the models and the API keys that `tools/module-test.mjs` checks |
 
 The XTM's `src/modules/insert-rack.ts` draws and controls the faces. `src/modules/deep-panel.ts` draws the deep
-settings. `web/M466parts.ts` gets `inY` from the shell (`src/modules/insert-kit.ts`). Other buckets get the M466,
+settings. `web/M466parts.ts` gets `inRowHeight` from the shell (`src/modules/insert-kit.ts`). Other buckets get the M466,
 M466M and M467 from the shell (`src/modules/insert-faces.ts`).
 
 ## Licence
