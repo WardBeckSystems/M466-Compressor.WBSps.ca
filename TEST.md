@@ -1,7 +1,7 @@
 # Test: COMPRESSOR bucket
 
-The M466 Compressor - Limiter, the M467 Noise Gate, the M406B, their meters (M466M, M406M) and the M466C / M466L /
-M466D as inserts on the inputs of the router.
+The M466 Compressor - Limiter, the M467 Noise Gate, the M406B, their meters (M466M, M406M), the M466C / M466L /
+M466D and the M406K as inserts on the inputs of the router.
 
 ## Automated test
 
@@ -40,6 +40,8 @@ Start the Audio Tap (`http://localhost:8467`) and open the XTM.
    Ward-Beck-Plugin-Core (`m466parts::tests::true_peak_*`, `truepeak::tests`, `keyed::a_saved_m466p_loads_as_an_m466l_in_true_peak`).
 6. Hold a model number for 0.6 s. Make sure that the deep settings (IN VU, PREAMP, the 1 kHz transfer, SETTINGS,
    OUT VU) show. Hold it again or push Escape to go back.
+
+The automated test does not look at bucket 4 (M406K).
 
 Last test by hand: not recorded.
 

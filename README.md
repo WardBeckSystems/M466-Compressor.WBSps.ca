@@ -11,6 +11,7 @@
 | **M466C Compressor** | THE COMPRESSOR OF THE M466 | [#compressor-3](https://xtm.wbsps.ca/#compressor-3) | new; from [M466](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
 | **M466L Limiter** | LIMITER, WITH TRUE PEAK | [#compressor-3](https://xtm.wbsps.ca/#compressor-3) | new; from [M466](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
 | **M466D De-esser** | THE DE-ESSER OF THE M466 | [#compressor-3](https://xtm.wbsps.ca/#compressor-3) | new; from [M466](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
+| **M406K McCURDY COMPRESSOR** | COMPRESSOR AND LIMITER, THE McCURDY CP159 HOMAGE | [#compressor](https://xtm.wbsps.ca/#compressor) | new module | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
 <!-- /made:top -->
 
 **About the number M466C.** The archive also holds a real Ward-Beck module numbered
@@ -23,7 +24,7 @@ router. In the chain of an input, they come after the modules of the FILTERS buc
 
 - The XTM shows it under **PROCESSING → COMPRESSOR**.
 - The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs the DSP
-  (`apps/inserts/src/racks.rs`, `/api/racks`).
+  (`apps/racks`, `/api/racks`).
 
 | Module | Name | Face |
 |---|---|---|
@@ -35,6 +36,7 @@ router. In the chain of an input, they come after the modules of the FILTERS buc
 | **M466C** | The compressor of the M466 | VU with GR / VU key, SENS, MAKEUP, COMP THLD, SLOPE, RLS, COMP key |
 | **M466L** | The limiter of the M466 | VU on the output, LIMIT 12 / 6 lamps, SENS, MAKEUP, LIMIT THLD, RLS, LIM key; TRUE PEAK key (out by default): the look-ahead limiter on the true peak, CEILING −12 … 0 dBTP, AHEAD 0.5 … 5 ms (the latency), DRIVE, RLS ms, LINK. The retired M466P Peak Limiter (2026-12-13\|59), consolidated into it; ten stand in the LEVEL bucket (M466L.11 … .20, in TRUE PEAK) |
 | **M466D** | The de-esser of the M466 | VU (what it takes off), SENS, MAKEUP, DS-NG, THLD, RANGE, RLS, DEESS key |
+| **M406K** | McCurdy compressor (homage to the McCurdy CP159) | INPUT SENS 0 … 30 dB, COMP/L 3, 4, 6, 12:1 and L, ATTACK 0.5 … 50 ms, RELEASE 50 … 3000 ms, OUTPUT 0 … +20 dB, red GR (gain reduction) bar, IN / OUT key |
 
 ## Front
 
@@ -143,6 +145,16 @@ Open the XTM at [#compressor](https://xtm.wbsps.ca/#compressor), [#compressor-2]
 5. TURN DS-NG to the harsh frequency.
 6. TURN THLD toward −20 for more.
 7. WATCH the DEESS lamp. It lights on S.
+
+**M406K McCURDY COMPRESSOR**
+
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. PUSH the clear key until it lights.
+5. TURN INPUT SENS toward MAX for more.
+6. TURN COMP/L to pick the ratio.
+7. WATCH the red GR bar grow.
 <!-- /made:use -->
 
 ## Controls
@@ -525,18 +537,20 @@ Insert id: `M466`, `M467`, `M406B`, `M466C`, `M466L` and `M466D`, in the list `M
 | `const THRESHOLD` | [web/M406B.ts](web/M406B.ts) | The legends of the switches, as the panel prints them. |
 | `const SLOPE` | [web/M406B.ts](web/M406B.ts) | – |
 | `const RECOVERY` | [web/M406B.ts](web/M406B.ts) | – |
-| `const DE_ESS` | [web/M406B.ts](web/M406B.ts) | – |
+| `const SIBILANCE` | [web/M406B.ts](web/M406B.ts) | – |
 | `const M406B` | [web/M406B.ts](web/M406B.ts) | The M406B face. |
-| `const m406m` | [web/M406M.ts](web/M406M.ts) | Makes the M406M for M406B `of` (M406B → M406M, M406B.2 → M406M.2). |
-| `const M466` | [web/M466.ts](web/M466.ts) | The M466 takes a KEY (XTM.WBSps.ca#133): a second receiver above the module, the flow its detector hears (default: itself). |
+| `installLook()` | [web/M406K-look.ts](web/M406K-look.ts) | Puts the drawings into the page, one time. |
+| `const M406K` | [web/M406K.ts](web/M406K.ts) | The M406K face. |
+| `const meterBesideCompressor` | [web/M406M.ts](web/M406M.ts) | Makes the M406M for M406B `of` (M406B → M406M, M406B.2 → M406M.2). |
+| `const M466` | [web/M466.ts](web/M466.ts) | The M466 takes a KEY (XTM (Ward-Beck XTM console) issue 133): a second receiver above the module, the flow its detector hears (default: itself). |
 | `const makeCompressorMeterFace` | [web/M466M.ts](web/M466M.ts) | Makes the M466M for M466 `of` (M466 → M466M, M466.2 → M466M.2). |
-| `const M466L` | [web/M466parts.ts](web/M466parts.ts) | The limiter and the compressor take the M466's KEY (XTM#133); the de-esser hears its own sibilance only. |
+| `const M466L` | [web/M466parts.ts](web/M466parts.ts) | The limiter and the compressor take the M466's KEY (XTM (Ward-Beck XTM console) issue 133); the de-esser hears its own sibilance only. |
 | `const M466D` | [web/M466parts.ts](web/M466parts.ts) | – |
 | `const M466C` | [web/M466parts.ts](web/M466parts.ts) | – |
 | `const M467` | [web/M467.ts](web/M467.ts) | The M467 face. |
 | `const COMPRESSOR_FACES` | [web/index.ts](web/index.ts) | All the faces of the COMPRESSOR bucket, in bucket order. |
 | `class CompressorView` | [web/index.ts](web/index.ts) | The COMPRESSOR view. |
-| `const across` | [web/kit.ts](web/kit.ts) | Moves each part of a panel across by `dx` mm. |
+| `const across` | [web/kit.ts](web/kit.ts) | Moves each part of a panel across by `distance` millimetres. |
 
 The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `lim_thld_db`, `lim`, `lim_rls_s`, `sens_db`, `de_ess`, `meter_vu`, `ds_hz`, `comp_thld_db`, `slope`, `comp`, `comp_rls_s`, `insert`, `bus`, `comp_tie`, `key_db`, `atten_db`, `thld_db`, `rls_s`, `gate`, `threshold`, `recovery`, `cp_on`, `cal`, `gr_scale`, `makeup_db`, `tp`, `ceiling_dbtp`, `lookahead_ms`, `link`, `drive_db`, `release_ms`.
 <!-- /made:hooks -->
@@ -558,14 +572,14 @@ The example [docs/example.rs](docs/example.rs):
 use wbs_m466::dsp::{Settings, M466};
 
 fn main() {
-    let mut m = M466::new(48000.0);
-    m.set(Settings { comp_thld_db: -10.0, slope: 3.0, ..Settings::default() });
-    let mut left: Vec<f32> = (0..48000).map(|i| 0.5 * (i as f32 * 0.1309).sin()).collect();
+    let mut compressor = M466::new(48000.0);
+    compressor.set(Settings { comp_thld_db: -10.0, slope: 3.0, ..Settings::default() });
+    let mut left: Vec<f32> = (0..48000).map(|sample_index| 0.5 * (sample_index as f32 * 0.1309).sin()).collect();
     let mut right = left.clone();
-    for (l, r) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
-        m.process(&mut [l, r]); // planar blocks, changed in place
+    for (left_block, right_block) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
+        compressor.process(&mut [left_block, right_block]); // planar blocks, changed in place
     }
-    println!("compressor {:.1} dB, limiter {:.1} dB", m.meters.comp_gr_db, m.meters.lim_gr_db);
+    println!("compressor {:.1} dB, limiter {:.1} dB", compressor.meters.comp_gr_db, compressor.meters.lim_gr_db);
 }
 ```
 
@@ -588,7 +602,7 @@ npm install && npx vite
 - **As a face**: the XTM mounts this repo as `Compressor.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/app.ts`):
 
   ```ts
-  mountLazy(compressorStageEl, () => import('../Compressor.WBSps.ca/web'), (m, el) => new m.CompressorView(el).build());
+  mountLazy(compressorStageElement, () => import('../Compressor.WBSps.ca/web'), (loaded, element) => new loaded.CompressorView(element).build());
   ```
 - **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
 <!-- /made:reuse -->
@@ -603,6 +617,17 @@ node tools/module-test.mjs Compressor.WBSps.ca
 ```
 <!-- /made:test -->
 
+## MIDI 2.0
+
+The draft profile is in [`midi/README.md`](midi/README.md) and `midi/profile.json` (plugin `racks`). The file lists the parameters of all the inserts of this plugin,
+not only of this repository.
+Both files are generated: do not edit them by hand.
+
+## Install
+
+There is no separate install step for the face: the build of the XTM includes it. The DSP (digital signal processing)
+is part of the Audio Tap. To get a new module of this repository, build and install the Audio Tap and the XTM.
+
 ## Buckets
 
 | Bucket | Modules |
@@ -610,6 +635,7 @@ node tools/module-test.mjs Compressor.WBSps.ca
 | 1 | Four pairs M466 + M466M, then M406B + M406M |
 | 2 | Four pairs M466 + M467 (M466.5 … M466.8), then M406B.2 + M406M.2 |
 | 3 | Four M466C, three M466L, three M466D |
+| 4 | Four M406K |
 
 ## Which one to use
 
@@ -620,6 +646,7 @@ node tools/module-test.mjs Compressor.WBSps.ca
 | Never pass a set true peak level | M466L with TRUE PEAK in. LIMIT THLD, SENS and MAKEUP then do nothing: DRIVE is the gain into it, CEILING is the top |
 | Close a microphone in the pauses | M467 |
 | Compress with switches, so that a setting is easy to repeat | M406B |
+| Compress with the McCurdy controls | M406K |
 | See what an M466 or M406B does | M466M or M406M, at its right |
 
 Make a chain: pick the output of one module at the RECEIVER of the next. The sound then goes from left to right.
@@ -634,14 +661,16 @@ line of the module.
 
 | File | Job |
 |---|---|
-| `web/index.ts` | The three buckets (`COMPRESSOR_FACES`) and `CompressorView` |
+| `web/index.ts` | The four buckets (`COMPRESSOR_FACES`) and `CompressorView` |
 | `web/kit.ts` | `across`: moves the parts of a panel across |
 | `web/M466.ts` | The M466 face |
 | `web/M466M.ts` | The M466M meter face (`makeCompressorMeterFace`) |
 | `web/M467.ts` | The M467 face |
 | `web/M406B.ts` | The M406B face |
-| `web/M406M.ts` | The M406M meter face (`m406m`) |
+| `web/M406M.ts` | The M406M meter face (`meterBesideCompressor`) |
 | `web/M466parts.ts` | The M466C, M466L and M466D faces |
+| `web/M406K.ts` | The M406K face |
+| `web/M406K-look.ts`, `web/M406K.css` | The drawings and styles of the M406K |
 | `docs/example.rs` | The M466 in your own Rust program |
 | `test/module-test.json` | The view, the models and the API keys that `tools/module-test.mjs` checks |
 
