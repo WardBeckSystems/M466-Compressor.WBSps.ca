@@ -158,6 +158,7 @@
     },
     {
       "model": "M406K",
+      "homage": "CP159",
       "name": "McCURDY COMPRESSOR",
       "does": "COMPRESSOR AND LIMITER, THE McCURDY CP159 HOMAGE",
       "view": "compressor",
