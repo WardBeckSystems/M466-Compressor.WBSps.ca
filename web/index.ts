@@ -16,7 +16,7 @@
  *
  * Each module has its own file (M466.ts, M467.ts, M406B.ts …). The panel parts that they share are in kit.ts.
  *
- * Why: the user asked for compressors on the inputs of the router (PROCESSING → COMPRESSOR).
+ * Why: the user asked for compressors on the inputs of the router (DYNAMICS → COMPRESSOR).
  *
  * Used by: src/app.ts (CompressorView), src/views/data-stream-view.ts (COMPRESSOR_FACES).
  */

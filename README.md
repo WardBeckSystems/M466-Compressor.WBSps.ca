@@ -22,7 +22,7 @@ The **M466C Compressor** below is not that module: it is a new face with the com
 The COMPRESSOR bucket of the Ward-Beck XTM. It holds the Ward-Beck dynamics modules as inserts on the inputs of the
 router. In the chain of an input, they come after the modules of the FILTERS bucket.
 
-- The XTM shows it under **PROCESSING → COMPRESSOR**.
+- The XTM shows it under **DYNAMICS → COMPRESSOR**.
 - The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs the DSP
   (`apps/racks`, `/api/racks`).
 
