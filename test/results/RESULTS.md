@@ -6,11 +6,11 @@ Written by a real run of the tests (tools/proofs.mjs, format 1). Do not edit. A 
 
 | Check | Result | Date (UTC) | Fingerprint | XTM commit | Note |
 |---|---|---|---|---|---|
-| api | SKIPPED | 2026-12-26T09:12:21Z | 4d986006c4fb | a9f051b65b | --no-api |
-| checks | SKIPPED | 2026-12-26T09:12:21Z | 4d986006c4fb | a9f051b65b | none listed |
+| api | SKIPPED | 2026-12-26T13:31:32Z | 9525c0c8f94b | ec40e7198b | --no-api |
+| checks | SKIPPED | 2026-12-26T13:31:32Z | 9525c0c8f94b | ec40e7198b | none listed |
 | face | PASS | 2026-12-26T09:12:21Z | 669920fafb84 | a9f051b65b | compressor 10 modules, compressor-2 10 modules, compressor-3 10 modules |
-| golden | PASS | 2026-12-26T09:12:21Z | 4d986006c4fb | a9f051b65b | 3 view(s) as stored |
-| links | PASS | 2026-12-26T09:12:21Z | 4d986006c4fb | a9f051b65b | 3 pages (built-in check: relative paths; no anchors, no outside hosts) |
-| rust | SKIPPED | 2026-12-26T09:12:21Z | 4d986006c4fb | a9f051b65b | no rust/ |
+| golden | PASS | 2026-12-26T13:31:32Z | 9525c0c8f94b | ec40e7198b | 3 view(s) as stored |
+| links | PASS | 2026-12-26T13:31:32Z | 9525c0c8f94b | ec40e7198b | 4 pages, 52 links, external skipped |
+| rust | SKIPPED | 2026-12-26T13:31:32Z | 9525c0c8f94b | ec40e7198b | --no-rust |
 
 Tool versions of the last run: {"node":"24.11","chrome":"159","vite":"8.3.8"}
