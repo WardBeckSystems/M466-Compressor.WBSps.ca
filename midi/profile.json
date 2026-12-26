@@ -52,14 +52,16 @@
         {
           "path": "racks/m406b/de_ess",
           "kind": "number",
-          "step": 0.0,
+          "min": 0.0,
+          "max": 4.0,
+          "step": 1.0,
           "unit": ""
         },
         {
           "path": "racks/m406b/de_ess_db",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dB"
         },
         {
           "path": "racks/m406b/insert",
@@ -114,32 +116,38 @@
         {
           "path": "racks/m406b/recovery",
           "kind": "number",
-          "step": 0.0,
+          "min": 0.0,
+          "max": 4.0,
+          "step": 1.0,
           "unit": ""
         },
         {
           "path": "racks/m406b/recovery_s",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "s"
         },
         {
           "path": "racks/m406b/slope",
           "kind": "number",
-          "step": 0.0,
+          "min": 0.0,
+          "max": 4.0,
+          "step": 1.0,
           "unit": ""
         },
         {
           "path": "racks/m406b/threshold",
           "kind": "number",
-          "step": 0.0,
+          "min": 0.0,
+          "max": 10.0,
+          "step": 1.0,
           "unit": ""
         },
         {
           "path": "racks/m406b/threshold_dbm",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dBm"
         },
         {
           "path": "racks/m406k/attack_ms",
@@ -225,7 +233,7 @@
           "path": "racks/m406k/threshold_dbfs",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dBFS"
         },
         {
           "path": "racks/m466/comp",
@@ -358,20 +366,26 @@
         {
           "path": "racks/m466c/comp_att_ms",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.1,
+          "max": 100.0,
+          "step": 0.1,
+          "unit": "ms"
         },
         {
           "path": "racks/m466c/comp_rls_s",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.1,
+          "max": 5.0,
+          "step": 0.01,
+          "unit": "s"
         },
         {
           "path": "racks/m466c/comp_thld_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": -20.0,
+          "max": 0.0,
+          "step": 0.1,
+          "unit": "dB"
         },
         {
           "path": "racks/m466c/insert",
@@ -380,14 +394,18 @@
         {
           "path": "racks/m466c/knee_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.0,
+          "max": 20.0,
+          "step": 0.1,
+          "unit": "dB"
         },
         {
           "path": "racks/m466c/makeup_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.0,
+          "max": 20.0,
+          "step": 0.1,
+          "unit": "dB"
         },
         {
           "path": "racks/m466c/meter_vu",
@@ -432,32 +450,42 @@
         {
           "path": "racks/m466c/sens_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": -8.0,
+          "max": 10.0,
+          "step": 0.5,
+          "unit": "dB"
         },
         {
           "path": "racks/m466c/slope",
           "kind": "number",
-          "step": 0.0,
+          "min": 1.5,
+          "max": 10.0,
+          "step": 0.1,
           "unit": ""
         },
         {
           "path": "racks/m466d/comp_rls_s",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.1,
+          "max": 5.0,
+          "step": 0.01,
+          "unit": "s"
         },
         {
           "path": "racks/m466d/comp_thld_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": -20.0,
+          "max": 0.0,
+          "step": 0.1,
+          "unit": "dB"
         },
         {
           "path": "racks/m466d/ds_hz",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 1000.0,
+          "max": 8000.0,
+          "step": 1.0,
+          "unit": "Hz"
         },
         {
           "path": "racks/m466d/insert",
@@ -466,8 +494,10 @@
         {
           "path": "racks/m466d/makeup_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.0,
+          "max": 20.0,
+          "step": 0.1,
+          "unit": "dB"
         },
         {
           "path": "racks/m466d/on",
@@ -508,13 +538,17 @@
         {
           "path": "racks/m466d/sens_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": -8.0,
+          "max": 10.0,
+          "step": 0.5,
+          "unit": "dB"
         },
         {
           "path": "racks/m466d/slope",
           "kind": "number",
-          "step": 0.0,
+          "min": 1.5,
+          "max": 10.0,
+          "step": 0.1,
           "unit": ""
         },
         {
@@ -540,14 +574,18 @@
         {
           "path": "racks/m466l/lim_rls_s",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.1,
+          "max": 5.0,
+          "step": 0.01,
+          "unit": "s"
         },
         {
           "path": "racks/m466l/lim_thld_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.0,
+          "max": 20.0,
+          "step": 0.1,
+          "unit": "dB"
         },
         {
           "path": "racks/m466l/link",
@@ -564,8 +602,10 @@
         {
           "path": "racks/m466l/makeup_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.0,
+          "max": 20.0,
+          "step": 0.1,
+          "unit": "dB"
         },
         {
           "path": "racks/m466l/on",
@@ -614,8 +654,10 @@
         {
           "path": "racks/m466l/sens_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": -8.0,
+          "max": 10.0,
+          "step": 0.5,
+          "unit": "dB"
         },
         {
           "path": "racks/m466l/tp",
@@ -748,26 +790,299 @@
         {
           "path": "racks/m466s/reduction_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.0,
+          "max": 40.0,
+          "step": 0.5,
+          "unit": "dB"
         },
         {
           "path": "racks/m466s/rls_ms",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 10.0,
+          "max": 1000.0,
+          "step": 1.0,
+          "unit": "ms"
         },
         {
           "path": "racks/m466s/smooth",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%"
         },
         {
           "path": "racks/m466s/thld_db",
           "kind": "number",
-          "step": 0.0,
+          "min": -10.0,
+          "max": 20.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/m466x/bands",
+          "kind": "number",
+          "min": 3.0,
+          "max": 5.0,
+          "step": 1.0,
           "unit": ""
+        },
+        {
+          "path": "racks/m466x/bypass_1",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/m466x/bypass_2",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/m466x/bypass_3",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/m466x/bypass_4",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/m466x/bypass_5",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/m466x/ceiling_dbtp",
+          "kind": "number",
+          "min": -12.0,
+          "max": 0.0,
+          "step": 0.1,
+          "unit": "dBTP"
+        },
+        {
+          "path": "racks/m466x/corner_1_hz",
+          "kind": "number",
+          "min": 20.0,
+          "max": 20000.0,
+          "step": 1.0,
+          "unit": "Hz"
+        },
+        {
+          "path": "racks/m466x/corner_2_hz",
+          "kind": "number",
+          "min": 20.0,
+          "max": 20000.0,
+          "step": 1.0,
+          "unit": "Hz"
+        },
+        {
+          "path": "racks/m466x/corner_3_hz",
+          "kind": "number",
+          "min": 20.0,
+          "max": 20000.0,
+          "step": 1.0,
+          "unit": "Hz"
+        },
+        {
+          "path": "racks/m466x/corner_4_hz",
+          "kind": "number",
+          "min": 20.0,
+          "max": 20000.0,
+          "step": 1.0,
+          "unit": "Hz"
+        },
+        {
+          "path": "racks/m466x/insert",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/m466x/link",
+          "kind": "enum",
+          "options": [
+            "mono",
+            "stereo",
+            "surround"
+          ]
+        },
+        {
+          "path": "racks/m466x/lookahead_ms",
+          "kind": "number",
+          "min": 0.5,
+          "max": 5.0,
+          "step": 0.1,
+          "unit": "ms"
+        },
+        {
+          "path": "racks/m466x/makeup_1_db",
+          "kind": "number",
+          "min": 0.0,
+          "max": 20.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/m466x/makeup_2_db",
+          "kind": "number",
+          "min": 0.0,
+          "max": 20.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/m466x/makeup_3_db",
+          "kind": "number",
+          "min": 0.0,
+          "max": 20.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/m466x/makeup_4_db",
+          "kind": "number",
+          "min": 0.0,
+          "max": 20.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/m466x/makeup_5_db",
+          "kind": "number",
+          "min": 0.0,
+          "max": 20.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/m466x/on",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/m466x/out_db",
+          "kind": "number",
+          "min": -20.0,
+          "max": 20.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/m466x/out_drive",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%"
+        },
+        {
+          "path": "racks/m466x/pre_drive",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%"
+        },
+        {
+          "path": "racks/m466x/pre_gain_db",
+          "kind": "number",
+          "min": -20.0,
+          "max": 40.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/m466x/release_1_ms",
+          "kind": "number",
+          "min": 10.0,
+          "max": 1000.0,
+          "step": 1.0,
+          "unit": "ms"
+        },
+        {
+          "path": "racks/m466x/release_2_ms",
+          "kind": "number",
+          "min": 10.0,
+          "max": 1000.0,
+          "step": 1.0,
+          "unit": "ms"
+        },
+        {
+          "path": "racks/m466x/release_3_ms",
+          "kind": "number",
+          "min": 10.0,
+          "max": 1000.0,
+          "step": 1.0,
+          "unit": "ms"
+        },
+        {
+          "path": "racks/m466x/release_4_ms",
+          "kind": "number",
+          "min": 10.0,
+          "max": 1000.0,
+          "step": 1.0,
+          "unit": "ms"
+        },
+        {
+          "path": "racks/m466x/release_5_ms",
+          "kind": "number",
+          "min": 10.0,
+          "max": 1000.0,
+          "step": 1.0,
+          "unit": "ms"
+        },
+        {
+          "path": "racks/m466x/solo_1",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/m466x/solo_2",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/m466x/solo_3",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/m466x/solo_4",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/m466x/solo_5",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/m466x/threshold_1_db",
+          "kind": "number",
+          "min": -30.0,
+          "max": 0.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/m466x/threshold_2_db",
+          "kind": "number",
+          "min": -30.0,
+          "max": 0.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/m466x/threshold_3_db",
+          "kind": "number",
+          "min": -30.0,
+          "max": 0.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/m466x/threshold_4_db",
+          "kind": "number",
+          "min": -30.0,
+          "max": 0.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/m466x/threshold_5_db",
+          "kind": "number",
+          "min": -30.0,
+          "max": 0.0,
+          "step": 0.5,
+          "unit": "dB"
         },
         {
           "path": "racks/m467/attack_ms",
