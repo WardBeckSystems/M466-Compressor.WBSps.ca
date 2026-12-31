@@ -26,7 +26,7 @@ const SAY_RECOVERY = ['¼ s', '½ s', '1 s', '3 s', '5 s'];
 
 /** Makes a step switch over its legends, with the readout `say`. Why: each control of the M406B is a switch. */
 const stepSwitch = (key: string, label: string, legends: string[], say: string[], at: [number, number], diameter: number, more: Partial<PanelKnob> = {}): PanelKnob => ({
-  kind: 'knob', key, label, at, d: diameter, min: 0, max: legends.length - 1, step: 1, ticks: legends.length,
+  kind: 'knob', key, label, at, diameter: diameter, minimum: 0, maximum: legends.length - 1, step: 1, ticks: legends.length,
   scale: legends.map((legend, position): [number, string] => [position, legend]), fmt: (value) => say[Math.round(value)] ?? '', ...more,
 });
 /**
@@ -38,21 +38,21 @@ const RECOVERY_AT: [number, number] = [20.35, 69], RECOVERY_DIAMETER = 13, RECOV
 
 /** The M406B panel: 1.58 inches wide (40.7 millimetres, as the narrow modules of the FILTERS rack), measured up from the bottom. Why: the face copies the 1969 data sheet. */
 const M406B_PANEL: Panel = {
-  w: 40.7, top: 172, bottom: 18,
+  width: 40.7, top: 172, bottom: 18,
   items: [
-    { kind: 'text', at: [20.35, 165], s: 'THRESHOLD', size: 2.6 },
+    { kind: 'text', at: [20.35, 165], text: 'THRESHOLD', size: 2.6 },
     stepSwitch('threshold', 'THRESHOLD dBm', THRESHOLD, SAY_THRESHOLD.map((legend) => `${legend} dBm`), [20.35, 146], 15),
-    { kind: 'text', at: [20.35, 126], s: 'COMPRESSION', size: 2.6 },
+    { kind: 'text', at: [20.35, 126], text: 'COMPRESSION', size: 2.6 },
     stepSwitch('slope', 'COMPRESSION', SLOPE, SAY_SLOPE, [20.35, 108], 15, { wing: true }),
     // The VU (Volume Unit) / `GR` key is on the M406M, the meter that it switches (user, 2026-12-09: the VU / gain reduction button moves to the M406M).
-    { kind: 'text', at: [20.35, +(RECOVERY_AT[1] + RECOVERY_LEGEND_RADIUS + 4).toFixed(2)], s: 'RECOVERY', size: 2.6 },
+    { kind: 'text', at: [20.35, +(RECOVERY_AT[1] + RECOVERY_LEGEND_RADIUS + 4).toFixed(2)], text: 'RECOVERY', size: 2.6 },
     stepSwitch('recovery', 'RECOVERY', RECOVERY, SAY_RECOVERY, RECOVERY_AT, RECOVERY_DIAMETER, { wing: true, arc: [-66, 66], scaleRadius: RECOVERY_LEGEND_RADIUS }),
     stepSwitch('de_ess', 'DE-ESS dB', SIBILANCE, SIBILANCE.map((legend) => `${legend} dB`), RECOVERY_AT, +(0.523 * RECOVERY_DIAMETER).toFixed(2), { onRing: true, arc: [114, 246], scaleRadius: RECOVERY_LEGEND_RADIUS }),
-    { kind: 'text', at: [20.35, +(RECOVERY_AT[1] - RECOVERY_LEGEND_RADIUS - 4).toFixed(2)], s: 'DE-ESS', size: 2.6 },
+    { kind: 'text', at: [20.35, +(RECOVERY_AT[1] - RECOVERY_LEGEND_RADIUS - 4).toFixed(2)], text: 'DE-ESS', size: 2.6 },
     // The lamp left, the key right, as on the module (its photograph); above the tape of the M406M, which spans the seam.
     { kind: 'led', label: 'INSERT', at: [10, 43], colour: 'red', meter: 'lamp', when: ['insert'] },
     { kind: 'wire', from: [10, 43], to: [29, 43] },
-    { kind: 'push', key: 'insert', label: 'INSERT', at: [29, 43], d: 10, colour: 'white' },
+    { kind: 'push', key: 'insert', label: 'INSERT', at: [29, 43], diameter: 10, colour: 'white' },
   ],
 };
 

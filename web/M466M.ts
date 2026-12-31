@@ -38,19 +38,19 @@ const BUS: [number, string, string][] = [
 
 /** The M466M panel. Why: it copies the M467 panel. */
 const M466M_PANEL: Panel = {
-  w: 55.49, top: 196, bottom: 20,
+  width: 55.49, top: 196, bottom: 20,
   items: [
     // The VU is where the M467 has it (user, 2026-12-06: "should not have been scaled so big"). The six keys are next to it.
-    { kind: 'vu', at: [17.2, 152], w: 22, h: 80, meter: 'vu' },
-    { kind: 'text', at: [35.7, 186], s: 'BUS', size: 2.3 },
+    { kind: 'vu', at: [17.2, 152], width: 22, height: 80, meter: 'vu' },
+    { kind: 'text', at: [35.7, 186], text: 'BUS', size: 2.3 },
     ...BUS.flatMap(([value, legend, what], row): Panel['items'] => [
-      { kind: 'push', key: 'bus', label: `BUS: ${what}`, at: [35.7, 179 - row * 10.4], d: 7.4, colour: 'white', value },
-      { kind: 'text', at: [46.6, 179 - row * 10.4], s: legend, size: 2 },
+      { kind: 'push', key: 'bus', label: `BUS: ${what}`, at: [35.7, 179 - row * 10.4], diameter: 7.4, colour: 'white', value },
+      { kind: 'text', at: [46.6, 179 - row * 10.4], text: legend, size: 2 },
     ]),
     { kind: 'led', label: 'GR (reducing 1 dB or more)', at: [17.2, 100], colour: 'red', meter: 'gr' },
     // A piece of masking tape four rows tall (user, 2026-12-10: "The M466M needs a piece of masking tape that is 4 rows tall").
     // It is below the `RLS` (release) of the M466 next to it, near the bottom screw (user, 2026-12-11: below the release knob, closer to the screw).
-    { kind: 'html', key: 'tape', at: [27.75, 29], w: 46 },
+    { kind: 'html', key: 'tape', at: [27.75, 29], width: 46 },
   ],
 };
 
@@ -63,7 +63,7 @@ const M466M_PANEL: Panel = {
 export const makeCompressorMeterFace = (of: string, tape?: { store: TapeStore; id: string; fallback: () => string; colour?: () => string | undefined }): InsertFace => ({
   id: of.replace('M466', 'M466M'), label: 'Meter', groups: [], panel: M466M_PANEL, follows: of, local: { bus: 0 },
   tapes: tape?.store ?? meterTapes, tapeMaximum: 48,
-  html: () => ({ tape: maskingTape(tape?.store ?? meterTapes, tape?.id ?? of.replace('M466', 'M466M'), tape?.fallback() ?? '', { cls: 'ir-tape ir-tape-4', colour: tape?.colour?.() }) }),
+  html: () => ({ tape: maskingTape(tape?.store ?? meterTapes, tape?.id ?? of.replace('M466', 'M466M'), tape?.fallback() ?? '', { className: 'ir-tape ir-tape-4', colour: tape?.colour?.() }) }),
   meters: (live, local) => {
     const settings = live?.settings ?? {};
     const gainReduction = ((live?.meters.comp_gr_db as number) || 0) + ((live?.meters.lim_gr_db as number) || 0);

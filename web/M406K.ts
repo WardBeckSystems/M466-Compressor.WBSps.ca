@@ -52,8 +52,8 @@ const METER_TOP = 150, METER_LENGTH = 104, METER_FULL_SCALE = 20;
 
 /** Gives a `MIN` … `MAX` knob over `key` with its name below it, as each continuous knob of the panel is. */
 const continuous = (key: string, label: string, up: number, cap: McCurdyCap, lowest: number, highest: number, step: number, unit: string, log = false): PanelItem[] => [
-  { kind: 'knob', key, label, at: [KNOBS_ACROSS, up], d: KNOB_DIAMETER, min: lowest, max: highest, step, unit, log, body: mcCurdyKnob(cap), scale: [[lowest, 'MIN'], [highest, 'MAX']] },
-  { kind: 'text', at: [KNOBS_ACROSS, up - 14.2], s: label, size: 2.3 },
+  { kind: 'knob', key, label, at: [KNOBS_ACROSS, up], diameter: KNOB_DIAMETER, minimum: lowest, maximum: highest, step, unit, log, body: mcCurdyKnob(cap), scale: [[lowest, 'MIN'], [highest, 'MAX']] },
+  { kind: 'text', at: [KNOBS_ACROSS, up - 14.2], text: label, size: 2.3 },
 ];
 
 /** The `GR` bar meter: a slot with the red lamp strip, filled from the top as the gain comes down; its decibels beside it. */
@@ -74,25 +74,25 @@ const badgeHtml = (): string => '<svg class="mc-badge" viewBox="0 0 100 40" styl
 
 /** The panel. */
 const M406K_PANEL: Panel = {
-  w: WIDTH, ...PANEL_EDGES,
+  width: WIDTH, ...PANEL_EDGES,
   items: [
     // INPUT SENS., its name above and right, as engraved
     ...continuous('sens_db', 'INPUT SENS.', SENSITIVITY_UP, 'yellow', 0, 30, 0.5, 'dB'),
     // COMP/L: five positions on the upper arc, 3 at ten o'clock to L at three
-    { kind: 'knob', key: 'comp_l', label: 'COMP/L', at: [KNOBS_ACROSS, RATIO_UP], d: KNOB_DIAMETER, min: 0, max: 4, step: 1, ticks: 5, arc: [-45, 90], body: mcCurdyKnob('green'),
+    { kind: 'knob', key: 'comp_l', label: 'COMP/L', at: [KNOBS_ACROSS, RATIO_UP], diameter: KNOB_DIAMETER, minimum: 0, maximum: 4, step: 1, ticks: 5, arc: [-45, 90], body: mcCurdyKnob('green'),
       fmt: (position) => ['3:1', '4:1', '6:1', '12:1', 'L (limit)'][Math.round(position)] ?? '', scale: [[0, '3'], [1, '4'], [2, '6'], [3, '12'], [4, 'L']] },
-    { kind: 'text', at: [KNOBS_ACROSS, RATIO_UP - 14.2], s: 'COMP./L', size: 2.3 },
+    { kind: 'text', at: [KNOBS_ACROSS, RATIO_UP - 14.2], text: 'COMP./L', size: 2.3 },
     ...continuous('attack_ms', 'ATTACK', ATTACK_UP, 'blue', 0.5, 50, 0.1, 'ms', true),
     ...continuous('release_ms', 'RELEASE', RELEASE_UP, 'blue', 50, 3000, 1, 'ms', true),
     ...continuous('output_db', 'OUTPUT', OUTPUT_UP, 'black', 0, 20, 0.5, 'dB'),
     // `GR`: its legend above the bar
-    { kind: 'text', at: [METER_ACROSS, METER_TOP + 5.5], s: 'GR', size: 2.6 },
-    { kind: 'html', key: 'gr', at: [METER_ACROSS - 2.1, METER_TOP - (METER_LENGTH + 2) / 2 + 1], w: 10 },
+    { kind: 'text', at: [METER_ACROSS, METER_TOP + 5.5], text: 'GR', size: 2.6 },
+    { kind: 'html', key: 'gr', at: [METER_ACROSS - 2.1, METER_TOP - (METER_LENGTH + 2) / 2 + 1], width: 10 },
     // IN / OUT: the clear lens key below the bar
-    { kind: 'push', key: 'insert', label: 'IN / OUT (lit: in)', at: [METER_ACROSS, 33], d: 6.4, colour: 'white' },
-    { kind: 'text', at: [METER_ACROSS, 27], s: 'IN', size: 2.1 },
+    { kind: 'push', key: 'insert', label: 'IN / OUT (lit: in)', at: [METER_ACROSS, 33], diameter: 6.4, colour: 'white' },
+    { kind: 'text', at: [METER_ACROSS, 27], text: 'IN', size: 2.1 },
     // the McCurdy badge at the foot
-    { kind: 'html', key: 'badge', at: [KNOBS_ACROSS, 26.5], w: 15 },
+    { kind: 'html', key: 'badge', at: [KNOBS_ACROSS, 26.5], width: 15 },
   ],
 };
 

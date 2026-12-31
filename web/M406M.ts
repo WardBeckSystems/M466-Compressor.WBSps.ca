@@ -27,19 +27,19 @@ const WIDTH = 55.49, CENTRE = WIDTH / 2;
 const [METER_WIDTH, METER_HEIGHT] = [22, 80];
 /** Makes one of the two trims below the key: a small knurled knob with no legends. Why: the module has these trims. */
 const trim = (key: string, label: string, at: [number, number], lowest: number, highest: number, fmt: (value: number) => string): PanelKnob => ({
-  kind: 'knob', key, label, at, d: 8.5, min: lowest, max: highest, scale: [], fmt,
+  kind: 'knob', key, label, at, diameter: 8.5, minimum: lowest, maximum: highest, scale: [], fmt,
 });
 
 /** The M406M panel. Why: the face copies the module on the bench. */
 const M406M_PANEL: Panel = {
-  w: WIDTH, top: 196, bottom: 20,
+  width: WIDTH, top: 196, bottom: 20,
   items: [
-    { kind: 'vu', at: [CENTRE, 146], w: METER_WIDTH, h: METER_HEIGHT, meter: 'vu' },
-    { kind: 'push', key: 'cp_on', label: 'CP ON (in: gain reduction, out: the output)', at: [CENTRE, 91], d: 16, colour: 'yellow', square: true, legend: ['CP', 'ON'], lamp: 'comp' },
+    { kind: 'vu', at: [CENTRE, 146], width: METER_WIDTH, height: METER_HEIGHT, meter: 'vu' },
+    { kind: 'push', key: 'cp_on', label: 'CP ON (in: gain reduction, out: the output)', at: [CENTRE, 91], diameter: 16, colour: 'yellow', square: true, legend: ['CP', 'ON'], lamp: 'comp' },
     trim('cal', 'VU CAL (0 VU at dBFS)', [CENTRE, 71], -24, -14, (value) => `0 VU = ${value.toFixed(1)} dBFS`),
     trim('gr_scale', 'GR SCALE', [CENTRE, 55], 1, 2, (value) => `×${value.toFixed(2)}`),
     // Masking tape four rows tall, as on the M466M (user, 2026-12-12), near the bottom screw.
-    { kind: 'html', key: 'tape', at: [CENTRE, 31], w: 46 },
+    { kind: 'html', key: 'tape', at: [CENTRE, 31], width: 46 },
   ],
 };
 
@@ -47,7 +47,7 @@ const M406M_PANEL: Panel = {
 export const meterBesideCompressor = (of: string): InsertFace => ({
   id: of.replace('M406B', 'M406M'), label: 'CP ON', groups: [], panel: M406M_PANEL, follows: of, local: { cp_on: true, cal: -20, gr_scale: 1 },
   tapes: meterTapes, tapeMaximum: 48,
-  html: () => ({ tape: maskingTape(meterTapes, of.replace('M406B', 'M406M'), '', { cls: 'ir-tape ir-tape-4' }) }),
+  html: () => ({ tape: maskingTape(meterTapes, of.replace('M406B', 'M406M'), '', { className: 'ir-tape ir-tape-4' }) }),
   meters: (live, local) => {
     const gainReduction = (live?.meters.gr_db as number) || 0;
     const output = (live?.meters.out_dbfs as number) ?? -120;
