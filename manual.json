@@ -1,0 +1,1110 @@
+{
+  "modules": [
+    {
+      "model": "M466",
+      "name": "Compressor - Limiter",
+      "purpose": "The M466 makes loud and quiet sound more equal, and stops loud peaks. It is a compressor and a limiter in one module, with a de-esser for sharp S sounds. Use it on a voice, a mix or a programme.",
+      "works": "The Audio Tap runs the M466 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Compressed at the end; the source flow does not change. The sound passes SENS, then the compressor, then the limiter. One detector works for all channels, so the stereo picture stays in place. The levels on the panel are in dB above −20 dBFS: 0 dB on the panel is −20 dBFS.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Compressed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "KEY",
+          "does": "Selects the flow that the detector hears. It starts at KEY: itself. Pick a voice here and the module turns music down while the voice speaks.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "12",
+          "does": "The amber lamp lights when the limiter takes 12 dB or more away.",
+          "match": [
+            "[data-ir-lamp=\"led12\"]"
+          ]
+        },
+        {
+          "name": "6",
+          "does": "The green lamp lights when the limiter takes 6 dB or more away.",
+          "match": [
+            "[data-ir-lamp=\"led6\"]"
+          ]
+        },
+        {
+          "name": "LIMIT THLD",
+          "does": "Sets the level at which the limiter starts, from 0 to +20 dB. It starts at +12 dB, which is −8 dBFS.",
+          "match": [
+            "lim_thld_db"
+          ]
+        },
+        {
+          "name": "LIM",
+          "does": "The red key puts the limiter in or out. It starts in. The lamp above it lights when the limiter takes 1 dB or more away.",
+          "match": [
+            "lim"
+          ]
+        },
+        {
+          "name": "RLS, yellow",
+          "does": "Sets how fast the limiter lets go, from 0.1 to 5 s. It starts at 0.5 s.",
+          "match": [
+            "lim_rls_s"
+          ]
+        },
+        {
+          "name": "SENS",
+          "does": "Sets the gain at the input, from −8 to +10 dB. It starts at 0 dB. More gain gives more compression and a louder output.",
+          "match": [
+            "sens_db"
+          ]
+        },
+        {
+          "name": "DS",
+          "does": "The black key makes the compressor a de-esser. The detector then hears only the band that DS-NG sets. It starts out.",
+          "match": [
+            "de_ess"
+          ]
+        },
+        {
+          "name": "GR/VU",
+          "does": "The white key selects what the M466M at the right shows in its position VU. Out shows the gain reduction, in shows the output. It starts out.",
+          "match": [
+            "meter_vu"
+          ]
+        },
+        {
+          "name": "DS-NG",
+          "does": "Sets the frequency that the de-esser listens to, from 1 to 8 kHz. It starts at 4 kHz. It works only with DS in.",
+          "match": [
+            "ds_hz"
+          ]
+        },
+        {
+          "name": "COMP THLD",
+          "does": "Sets the level at which the compressor starts, from −20 to 0 dB. It starts at −10 dB, which is −30 dBFS.",
+          "match": [
+            "comp_thld_db"
+          ]
+        },
+        {
+          "name": "SLOPE",
+          "does": "Sets the ratio of the compressor, from 1.5:1 to 10:1. It starts at 2:1.",
+          "match": [
+            "slope"
+          ]
+        },
+        {
+          "name": "COMP",
+          "does": "The red key puts the compressor in or out. It starts in. The lamp above it lights when the compressor takes 1 dB or more away.",
+          "match": [
+            "comp"
+          ]
+        },
+        {
+          "name": "RLS, green",
+          "does": "Sets how fast the compressor lets go, from 0.1 to 5 s. It starts at 0.5 s.",
+          "match": [
+            "comp_rls_s"
+          ]
+        },
+        {
+          "name": "INS",
+          "does": "The white key puts the whole module in or out. It starts in. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "compress a voice",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Set INS, COMP and LIM in.",
+            "On the M466M at the right, push GR.",
+            "Turn COMP THLD down until the needle drops 3 to 6 dB on normal speech.",
+            "Turn SLOPE up when loud words still jump out.",
+            "Turn the green RLS until the needle comes back between the phrases."
+          ],
+          "result": "The COMP lamp flashes with the voice, and the .Compressed flow has a more equal level."
+        },
+        {
+          "title": "turn music down under a voice",
+          "steps": [
+            "Push the bottom screw.",
+            "Pick the music at RECEIVER.",
+            "Pick the voice at KEY, then push the screw again.",
+            "Set INS and COMP in.",
+            "Turn COMP THLD down until the music drops when the voice speaks.",
+            "Turn the green RLS up for a slower return of the music."
+          ],
+          "result": "The music in the .Compressed flow goes down with each phrase and comes back after it."
+        },
+        {
+          "title": "soften sharp S sounds",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Set INS, COMP and DS in.",
+            "Turn DS-NG to the frequency that sounds sharp.",
+            "Turn COMP THLD down until the COMP lamp lights on each S."
+          ],
+          "result": "The COMP lamp lights on the S sounds and stays dark on the other sounds."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The COMP lamp never lights.",
+          "cause": "The sound is below COMP THLD, or COMP is out.",
+          "remedy": "Push COMP in, then turn COMP THLD down or SENS up."
+        },
+        {
+          "sign": "The level drops when another programme plays.",
+          "cause": "KEY has a different flow, and the detector hears that flow.",
+          "remedy": "Open the drawer and pick KEY: itself."
+        },
+        {
+          "sign": "The compressor works only on sharp sounds.",
+          "cause": "DS is in, so the detector hears only the DS-NG band.",
+          "remedy": "Push DS out."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "Each M466 has its M466M meter at the right.",
+        "Hold the model number to open the circuit board. It has the attack time and the knee of the compressor."
+      ]
+    },
+    {
+      "model": "M466M",
+      "name": "Compressor Meter",
+      "purpose": "The M466M is the meter of the M466 at its left. It shows the output, the input or the gain reduction of that module. Use it while you set the M466.",
+      "works": "The meter has no sound of its own and no RECEIVER. It reads the M466 at its left, so you pick the source there. The six keys select what the needle shows; only one is in at a time.",
+      "controls": [
+        {
+          "name": "VU meter",
+          "does": "Shows what the lit key selects. For levels, 0 VU is −20 dBFS. For the gain reduction, the needle rests at 0 and goes down.",
+          "match": [
+            ".ir-vu",
+            ".ir-vusq",
+            ".ir-vu-lamp"
+          ]
+        },
+        {
+          "name": "OUT",
+          "does": "Shows the output of the M466.",
+          "match": [
+            "BUS: the output"
+          ]
+        },
+        {
+          "name": "IN",
+          "does": "Shows the input of the M466.",
+          "match": [
+            "BUS: the input"
+          ]
+        },
+        {
+          "name": "GR",
+          "does": "Shows the gain reduction of the compressor and the limiter together. The meter starts on this key.",
+          "match": [
+            "BUS: gain reduction"
+          ]
+        },
+        {
+          "name": "VU",
+          "does": "Shows what the GR/VU key of the M466 selects.",
+          "match": [
+            "BUS: as the M466's own"
+          ]
+        },
+        {
+          "name": "GATE",
+          "does": "Shows the sound that the detector of the M466 hears, after SENS.",
+          "match": [
+            "BUS: the gate in"
+          ]
+        },
+        {
+          "name": "KEY",
+          "does": "Shows the level of the KEY flow of the M466. The needle rests when no KEY is picked.",
+          "match": [
+            "BUS: the key in"
+          ]
+        },
+        {
+          "name": "GR lamp",
+          "does": "The red lamp lights when the M466 takes 1 dB or more away.",
+          "match": [
+            "[data-ir-lamp=\"gr\"]"
+          ]
+        },
+        {
+          "name": "Masking tape",
+          "does": "A strip to write on. Click it to write, to colour it or to draw on it.",
+          "match": [
+            ".mtape"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "read how much the M466 takes away",
+          "steps": [
+            "Pick the source on the M466 at the left.",
+            "Push GR.",
+            "Read the needle while the sound plays."
+          ],
+          "result": "The needle drops as many dB as the M466 takes away, and the red lamp lights from 1 dB."
+        },
+        {
+          "title": "compare the level before and after the M466",
+          "steps": [
+            "Push IN and read the needle.",
+            "Push OUT and read the needle again.",
+            "Change SENS on the M466 until the two readings suit you."
+          ],
+          "result": "The two readings show what the module does to the level."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The needle does not move on any key.",
+          "cause": "The M466 at the left has no source.",
+          "remedy": "Pick a flow at RECEIVER of that M466."
+        },
+        {
+          "sign": "The needle rests on KEY.",
+          "cause": "The M466 has no KEY flow.",
+          "remedy": "Pick a flow at KEY in the drawer of the M466, or push another key."
+        },
+        {
+          "sign": "The needle goes down on loud sound.",
+          "cause": "GR is in, and the meter shows gain reduction.",
+          "remedy": "Push OUT to see the output level."
+        }
+      ],
+      "notes": [
+        "The selected key and the tape stay in this browser."
+      ]
+    },
+    {
+      "model": "M467",
+      "name": "Noise Gate",
+      "purpose": "The M467 closes a channel when nobody speaks or plays. Use it to remove room noise, hum or spill from the pauses. It can also open one sound with another sound.",
+      "works": "The Audio Tap runs the M467 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Gated at the end; the source flow does not change. When the sound is above THLD, the gate opens at once. When it falls below THLD, the gate turns the sound down by ATTEN. Each channel has its own gate. A KEY flow with one channel opens all gates.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Gated, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "KEY",
+          "does": "Selects the flow that opens the gate. It starts at KEY: itself.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "VU meter",
+          "does": "Shows the level of the output. 0 VU is −20 dBFS.",
+          "match": [
+            ".ir-vu",
+            ".ir-vusq",
+            ".ir-vu-lamp"
+          ]
+        },
+        {
+          "name": "COMP TIE",
+          "does": "Three keys, 2, 1 and OFF, for a tie with a compressor. The module keeps the setting. It starts at OFF.",
+          "match": [
+            "comp_tie"
+          ]
+        },
+        {
+          "name": "KEY knob",
+          "does": "Sets the gain of the sound that the gate listens to, from −20 to +20 dB. It starts at 0 dB. It does not change the output level.",
+          "match": [
+            "key_db"
+          ]
+        },
+        {
+          "name": "GATE",
+          "does": "The green lamp lights while the gate is open.",
+          "match": [
+            "[data-ir-lamp=\"open\"]"
+          ]
+        },
+        {
+          "name": "ATTEN",
+          "does": "Sets how much the closed gate takes away, from 0 to 50 dB. It starts at 40 dB.",
+          "match": [
+            "atten_db"
+          ]
+        },
+        {
+          "name": "THLD",
+          "does": "Sets the level at which the gate opens, from −50 to 0 dB. It starts at −10 dB, which is −30 dBFS.",
+          "match": [
+            "thld_db"
+          ]
+        },
+        {
+          "name": "RLS",
+          "does": "Sets how slowly the gate closes, from 0.1 to 5 s. It starts at 0.5 s.",
+          "match": [
+            "rls_s"
+          ]
+        },
+        {
+          "name": "NG",
+          "does": "The red key puts the gate in or out. It starts in, and its lamp lights. When it is out, the sound goes straight through.",
+          "match": [
+            "gate"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "silence a microphone in the pauses",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push NG until its lamp lights.",
+            "Let the talker be silent.",
+            "Turn THLD up until the GATE lamp goes out.",
+            "Let the talker speak, and look that GATE lights on each word.",
+            "Turn RLS up when the ends of words are cut."
+          ],
+          "result": "GATE lights with the voice, and the pauses of the .Gated flow are quiet."
+        },
+        {
+          "title": "open a sound with another sound",
+          "steps": [
+            "Push the bottom screw.",
+            "Pick the sound at RECEIVER.",
+            "Pick the sound that must open the gate at KEY, then push the screw again.",
+            "Turn THLD until GATE lights with the key sound.",
+            "Turn RLS for the length of the opening."
+          ],
+          "result": "The .Gated flow sounds only while the key sound plays."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The gate cuts the start or the end of words.",
+          "cause": "THLD is too high, or RLS is too short.",
+          "remedy": "Turn THLD down a little, then turn RLS up."
+        },
+        {
+          "sign": "GATE never goes out.",
+          "cause": "The noise is above THLD.",
+          "remedy": "Turn THLD up, or turn the KEY knob down."
+        },
+        {
+          "sign": "GATE lights, but you hear no sound.",
+          "cause": "A KEY flow opens the gate while the source is silent.",
+          "remedy": "Look at the IN bars in the drawer, and pick KEY: itself."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "The gate does not hear rumble: a filter takes the lows out of its detector, not out of the sound."
+      ]
+    },
+    {
+      "model": "M406B",
+      "name": "Compressor/Limiter",
+      "purpose": "The M406B makes the level of a voice or a programme more equal with a few switches. At the ratio L it is a limiter. Its settings have steps, so you can write them down and set them again.",
+      "works": "The Audio Tap runs the M406B as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Compressed at the end; the source flow does not change. One detector hears the sum of all channels and turns them all down together. The threshold is in dBm; 0 dBm is −20 dBFS. The M406M at the right shows its work.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Compressed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "THRESHOLD",
+          "does": "Sets the level at which the compression starts, from +8 to −12 dBm in steps of 2 dB. It starts at 0 dBm. A lower value compresses more.",
+          "match": [
+            "threshold"
+          ]
+        },
+        {
+          "name": "COMPRESSION",
+          "does": "Sets the ratio: 2, 3, 5 or 10 to 1, or L for limiting at 20 to 1. It starts at 2.",
+          "match": [
+            "slope"
+          ]
+        },
+        {
+          "name": "RECOVERY",
+          "does": "The ring sets the time in which the level comes back: ¼, ½, 1, 3 or 5 s. It starts at ½ s.",
+          "match": [
+            "recovery"
+          ]
+        },
+        {
+          "name": "DE-ESS",
+          "does": "Makes the detector more sensitive to sharp sounds, by 0, 2, 4, 6 or 8 dB near 6 kHz. It starts at 0.",
+          "match": [
+            "de_ess"
+          ]
+        },
+        {
+          "name": "INSERT",
+          "does": "The white key puts the module in or out. It starts in. The red lamp above it lights while the module works.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "compress an announcer",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push INSERT until the red lamp lights.",
+            "On the M406M, set CP ON in.",
+            "Set COMPRESSION to 3.",
+            "Turn THRESHOLD toward −12 until the needle of the M406M drops on loud words.",
+            "Set RECOVERY to ½ or 1."
+          ],
+          "result": "The needle moves with the loud words, and the .Compressed flow is more equal."
+        },
+        {
+          "title": "protect a feed from loud peaks",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push INSERT until the red lamp lights.",
+            "Set COMPRESSION to L.",
+            "Set THRESHOLD to the highest level that you want.",
+            "Set RECOVERY to ¼."
+          ],
+          "result": "Sound below the threshold does not change, and louder sound stays near the threshold."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The needle of the M406M does not drop.",
+          "cause": "THRESHOLD is above the level of the sound.",
+          "remedy": "Turn THRESHOLD toward −12."
+        },
+        {
+          "sign": "The background gets louder in the pauses.",
+          "cause": "The level comes back too fast after loud words.",
+          "remedy": "Set RECOVERY to 3 or 5."
+        },
+        {
+          "sign": "S sounds stay sharp.",
+          "cause": "The detector hears them less than the rest of the voice.",
+          "remedy": "Set DE-ESS to 4 or higher."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "The module takes 25 dB away at the most."
+      ]
+    },
+    {
+      "model": "M406M",
+      "name": "Compressor Meter",
+      "purpose": "The M406M is the meter of the M406B at its left. It shows the gain reduction or the output level. Use it while you set the M406B.",
+      "works": "The meter has no sound of its own and no RECEIVER. It reads the M406B at its left, so you pick the source there.",
+      "controls": [
+        {
+          "name": "VU meter",
+          "does": "Shows the gain reduction with CP ON in, and the output level with CP ON out.",
+          "match": [
+            ".ir-vu",
+            ".ir-vusq",
+            ".ir-vu-lamp"
+          ]
+        },
+        {
+          "name": "CP ON",
+          "does": "The yellow key selects what the needle shows. It starts in, for the gain reduction. Its lamp lights when the M406B takes 1 dB or more away.",
+          "match": [
+            "cp_on"
+          ]
+        },
+        {
+          "name": "VU CAL",
+          "does": "The upper knob sets the level that reads 0 VU, from −24 to −14 dBFS. It starts at −20 dBFS. The panel has no lettering for it.",
+          "match": [
+            "cal"
+          ]
+        },
+        {
+          "name": "GR SCALE",
+          "does": "The lower knob sets how far the needle moves for the gain reduction, from ×1 to ×2. It starts at ×1. The panel has no lettering for it.",
+          "match": [
+            "gr_scale"
+          ]
+        },
+        {
+          "name": "Masking tape",
+          "does": "A strip to write on. Click it to write, to colour it or to draw on it.",
+          "match": [
+            ".mtape"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "read the gain reduction",
+          "steps": [
+            "Pick the source on the M406B at the left.",
+            "Push CP ON in.",
+            "Read the needle while the sound plays."
+          ],
+          "result": "The needle drops when the M406B compresses, and the lamp in CP ON lights."
+        },
+        {
+          "title": "set the zero of the meter",
+          "steps": [
+            "Send a steady tone at your line-up level through the M406B.",
+            "Push CP ON out.",
+            "Turn VU CAL until the needle reads 0 VU."
+          ],
+          "result": "The needle stands at 0 VU for your line-up level."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The needle drops when the sound is loud.",
+          "cause": "CP ON is in, and the meter shows gain reduction.",
+          "remedy": "Push CP ON out to see the output."
+        },
+        {
+          "sign": "The needle does not move.",
+          "cause": "The M406B at the left has no source.",
+          "remedy": "Pick a flow at RECEIVER of that M406B."
+        },
+        {
+          "sign": "The gain reduction reads too much.",
+          "cause": "GR SCALE is above ×1.",
+          "remedy": "Turn GR SCALE back to ×1."
+        }
+      ]
+    },
+    {
+      "model": "M466C",
+      "name": "Compressor",
+      "purpose": "The M466C is the compressor of the M466 alone, with its own meter and a make-up gain. Use it when you need compression without a limiter.",
+      "works": "The Audio Tap runs the M466C as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Compressed at the end; the source flow does not change. One detector works for all channels, so the stereo picture stays in place. The sound passes SENS, the compressor and then MAKEUP. On the panel, 0 dB is −20 dBFS.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Compressed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "KEY",
+          "does": "Selects the flow that the detector hears. It starts at KEY: itself. Another flow here turns this sound down when the other sound plays.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "VU meter",
+          "does": "Shows the gain reduction or the output, as GR/VU selects. For the output, 0 VU is −20 dBFS.",
+          "match": [
+            ".ir-vu",
+            ".ir-vusq",
+            ".ir-vu-lamp"
+          ]
+        },
+        {
+          "name": "SENS",
+          "does": "Sets the gain at the input, from −8 to +10 dB. It starts at 0 dB. More gain gives more compression.",
+          "match": [
+            "sens_db"
+          ]
+        },
+        {
+          "name": "GR/VU",
+          "does": "The white key selects the meter: out for the gain reduction, in for the output. It starts out.",
+          "match": [
+            "meter_vu"
+          ]
+        },
+        {
+          "name": "MAKEUP",
+          "does": "Adds gain after the compressor, from 0 to 20 dB. It starts at 0 dB.",
+          "match": [
+            "makeup_db"
+          ]
+        },
+        {
+          "name": "COMP THLD",
+          "does": "Sets the level at which the compression starts, from −20 to 0 dB. It starts at −10 dB, which is −30 dBFS.",
+          "match": [
+            "comp_thld_db"
+          ]
+        },
+        {
+          "name": "SLOPE",
+          "does": "Sets the ratio, from 1.5:1 to 10:1. It starts at 2:1.",
+          "match": [
+            "slope"
+          ]
+        },
+        {
+          "name": "RLS",
+          "does": "Sets how fast the level comes back, from 0.1 to 5 s. It starts at 0.5 s.",
+          "match": [
+            "comp_rls_s"
+          ]
+        },
+        {
+          "name": "COMP",
+          "does": "The red key puts the module in or out. It starts in. The lamp lights when the compressor takes 1 dB or more away.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "make a mix more equal",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push COMP in and GR/VU out.",
+            "Turn COMP THLD down until the needle drops 3 to 6 dB.",
+            "Turn RLS until the needle comes back between loud parts.",
+            "Push GR/VU in and read the output.",
+            "Turn MAKEUP up until the output has its old level."
+          ],
+          "result": "The .Compressed flow has the same level as before, with less difference between loud and quiet."
+        },
+        {
+          "title": "turn music down under a voice",
+          "steps": [
+            "Push the bottom screw.",
+            "Pick the music at RECEIVER.",
+            "Pick the voice at KEY, then push the screw again.",
+            "Turn COMP THLD down until the music drops when the voice speaks.",
+            "Turn SLOPE up for a deeper drop."
+          ],
+          "result": "The music goes down with each phrase and comes back after it."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The output is too loud and distorts.",
+          "cause": "MAKEUP adds more gain than the compressor takes away.",
+          "remedy": "Turn MAKEUP down, and read the output with GR/VU in."
+        },
+        {
+          "sign": "The COMP lamp stays dark.",
+          "cause": "The sound is below COMP THLD.",
+          "remedy": "Turn COMP THLD down, or turn SENS up."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "Hold the model number to open the circuit board. It has the attack time and the knee."
+      ]
+    },
+    {
+      "model": "M466L",
+      "name": "Limiter",
+      "purpose": "The M466L stops peaks above a level that you set. It has two limiters: a fast limiter with a threshold, and a TRUE PEAK limiter with a ceiling. Use TRUE PEAK for a programme that must not go above a delivery level.",
+      "works": "The Audio Tap runs the M466L as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Limited at the end; the source flow does not change. TRUE PEAK selects the limiter. With TRUE PEAK out, the sound passes SENS, the limiter and MAKEUP. With TRUE PEAK in, it passes DRIVE and a limiter that looks ahead, and it never exceeds CEILING. True peak is the highest level between the samples, in dBTP.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Limited, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "KEY",
+          "does": "Selects the flow that the detector hears. It starts at KEY: itself. It has no effect with TRUE PEAK in.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "VU meter",
+          "does": "Shows the level of the output. 0 VU is −20 dBFS.",
+          "match": [
+            ".ir-vu",
+            ".ir-vusq",
+            ".ir-vu-lamp"
+          ]
+        },
+        {
+          "name": "SENS",
+          "does": "Sets the gain at the input, from −8 to +10 dB. It starts at 0 dB. It works only with TRUE PEAK out.",
+          "match": [
+            "sens_db"
+          ]
+        },
+        {
+          "name": "12",
+          "does": "The amber lamp lights when the limiter takes 12 dB or more away.",
+          "match": [
+            "[data-ir-lamp=\"led12\"]"
+          ]
+        },
+        {
+          "name": "6",
+          "does": "The green lamp lights when the limiter takes 6 dB or more away.",
+          "match": [
+            "[data-ir-lamp=\"led6\"]"
+          ]
+        },
+        {
+          "name": "MAKEUP",
+          "does": "Adds gain after the limiter, from 0 to 20 dB. It starts at 0 dB. It works only with TRUE PEAK out.",
+          "match": [
+            "makeup_db"
+          ]
+        },
+        {
+          "name": "LIMIT THLD",
+          "does": "Sets the level at which the limiter starts, from 0 to +20 dB above −20 dBFS. It starts at +12 dB. It works only with TRUE PEAK out.",
+          "match": [
+            "lim_thld_db"
+          ]
+        },
+        {
+          "name": "RLS s",
+          "does": "Sets how fast the limiter lets go, from 0.1 to 5 s. It starts at 0.5 s. It works only with TRUE PEAK out.",
+          "match": [
+            "lim_rls_s"
+          ]
+        },
+        {
+          "name": "TRUE PEAK",
+          "does": "The white key selects the limiter with the ceiling. It starts out. The green lamp lights while it is in.",
+          "match": [
+            "tp"
+          ]
+        },
+        {
+          "name": "CEILING",
+          "does": "Sets the highest true peak of the output, from −12 to 0 dBTP. It starts at −1 dBTP. It works only with TRUE PEAK in.",
+          "match": [
+            "ceiling_dbtp"
+          ]
+        },
+        {
+          "name": "AHEAD ms",
+          "does": "Sets how far the limiter looks ahead, from 0.5 to 5 ms. It starts at 1.5 ms. The output is late by this time. It works only with TRUE PEAK in.",
+          "match": [
+            "lookahead_ms"
+          ]
+        },
+        {
+          "name": "LINK",
+          "does": "Limits all channels together, so the stereo picture stays in place. It starts in. It works only with TRUE PEAK in.",
+          "match": [
+            "link"
+          ]
+        },
+        {
+          "name": "DRIVE dB",
+          "does": "Adds gain before the limiter, from 0 to 20 dB. It starts at 0 dB. It works only with TRUE PEAK in.",
+          "match": [
+            "drive_db"
+          ]
+        },
+        {
+          "name": "RLS ms",
+          "does": "Sets how fast the limiter lets go, from 10 to 1000 ms. It starts at 100 ms. It works only with TRUE PEAK in.",
+          "match": [
+            "release_ms"
+          ]
+        },
+        {
+          "name": "LIM",
+          "does": "The red key puts the module in or out. It starts in. The lamp lights when the limiter takes 1 dB or more away.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "hold a programme below a true peak level",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push LIM in.",
+            "Push TRUE PEAK until the green lamp lights.",
+            "Turn CEILING to the highest level of your delivery rule.",
+            "Turn DRIVE up until the LIM lamp lights only on the loudest parts."
+          ],
+          "result": "The .Limited flow never exceeds CEILING."
+        },
+        {
+          "title": "catch loud peaks with the fast limiter",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push LIM in and TRUE PEAK out.",
+            "Turn LIMIT THLD down until the LIM lamp lights on the peaks.",
+            "Turn RLS s up when the level pumps.",
+            "Turn MAKEUP up when the output is too quiet."
+          ],
+          "result": "The lamp 6 lights only on the loudest peaks."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "CEILING, AHEAD, LINK, DRIVE and RLS ms do nothing.",
+          "cause": "TRUE PEAK is out.",
+          "remedy": "Push TRUE PEAK until the green lamp lights."
+        },
+        {
+          "sign": "SENS, LIMIT THLD, RLS s, MAKEUP and KEY do nothing.",
+          "cause": "TRUE PEAK is in.",
+          "remedy": "Use DRIVE, CEILING and RLS ms, or push TRUE PEAK out."
+        },
+        {
+          "sign": "The sound is dull and the lamp 12 stays lit.",
+          "cause": "The limiter works all the time.",
+          "remedy": "Turn DRIVE or SENS down until the lamp lights only on peaks."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    },
+    {
+      "model": "M466D",
+      "name": "De-esser",
+      "purpose": "The M466D makes sharp S and SH sounds softer. Use it on a voice that hurts the ear in the high tones.",
+      "works": "The Audio Tap runs the M466D as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .DeEssed at the end; the source flow does not change. The detector hears only a band around DS-NG. When that band is too loud, the module turns the whole signal down for a short time.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .DeEssed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "VU meter",
+          "does": "Shows how much the module takes away. The needle drops on each S.",
+          "match": [
+            ".ir-vu",
+            ".ir-vusq",
+            ".ir-vu-lamp"
+          ]
+        },
+        {
+          "name": "SENS",
+          "does": "Sets the gain at the input, from −8 to +10 dB. It starts at 0 dB.",
+          "match": [
+            "sens_db"
+          ]
+        },
+        {
+          "name": "MAKEUP",
+          "does": "Adds gain at the output, from 0 to 20 dB. It starts at 0 dB.",
+          "match": [
+            "makeup_db"
+          ]
+        },
+        {
+          "name": "DS-NG",
+          "does": "Sets the frequency that the detector hears, from 1 to 8 kHz. It starts at 4 kHz.",
+          "match": [
+            "ds_hz"
+          ]
+        },
+        {
+          "name": "THLD",
+          "does": "Sets the level of the band at which the module starts, from −20 to 0 dB above −20 dBFS. It starts at −12 dB.",
+          "match": [
+            "comp_thld_db"
+          ]
+        },
+        {
+          "name": "RANGE",
+          "does": "Sets how hard the module turns the S down, from 1.5:1 to 10:1. It starts at 5:1.",
+          "match": [
+            "slope"
+          ]
+        },
+        {
+          "name": "RLS",
+          "does": "Sets how fast the level comes back, from 0.1 to 5 s. It starts at 0.5 s.",
+          "match": [
+            "comp_rls_s"
+          ]
+        },
+        {
+          "name": "DEESS",
+          "does": "The red key puts the module in or out. It starts in. The lamp lights when the module takes 1 dB or more away.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "soften the S sounds of a voice",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push DEESS in.",
+            "Let the talker say words with many S sounds.",
+            "Turn THLD toward −20 until the DEESS lamp lights.",
+            "Turn DS-NG until the lamp lights most on the S sounds.",
+            "Turn THLD up until the other sounds do not light the lamp."
+          ],
+          "result": "The DEESS lamp lights only on S and SH, and the .DeEssed flow is softer there."
+        },
+        {
+          "title": "keep the voice natural",
+          "steps": [
+            "Listen to the .DeEssed flow at an M470W.",
+            "Turn RANGE down when the S sounds weak.",
+            "Turn RLS down when the word after the S is too quiet."
+          ],
+          "result": "The S is softer, and the voice after it has its full level."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The whole voice gets quieter.",
+          "cause": "THLD is too low, and the module works on all sounds.",
+          "remedy": "Turn THLD toward 0."
+        },
+        {
+          "sign": "The lamp lights, but the S stays sharp.",
+          "cause": "DS-NG is not at the sharp frequency.",
+          "remedy": "Turn DS-NG slowly and listen for the best place."
+        },
+        {
+          "sign": "The controls move, but the sound does not change.",
+          "cause": "You listen to the source flow, or DEESS is out.",
+          "remedy": "Pick the .DeEssed flow at the listener, and push DEESS until its lamp lights."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    },
+    {
+      "model": "M406K",
+      "name": "McCURDY COMPRESSOR",
+      "purpose": "The M406K is a compressor with a bar for the gain reduction. You turn the sound into it with one knob. Use it on a voice, an instrument or a mix that needs a more equal level.",
+      "works": "The Audio Tap runs the M406K as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Compressed at the end; the source flow does not change. The loudest sample of all channels sets the gain of all channels. INPUT SENS. sets how early the compression starts, and OUTPUT adds gain after it.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Compressed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "INPUT SENS.",
+          "does": "Sets the sensitivity, from 0 to 30 dB. It starts at 12 dB: the compression then starts at −18 dBFS. A higher value compresses more.",
+          "match": [
+            "sens_db"
+          ]
+        },
+        {
+          "name": "COMP/L",
+          "does": "Sets the ratio: 3, 4, 6 or 12 to 1, or L for limiting. It starts at 4.",
+          "match": [
+            "comp_l"
+          ]
+        },
+        {
+          "name": "ATTACK",
+          "does": "Sets how fast the module turns down, from 0.5 to 50 ms. It starts at 5 ms.",
+          "match": [
+            "attack_ms"
+          ]
+        },
+        {
+          "name": "RELEASE",
+          "does": "Sets how fast the level comes back, from 50 to 3000 ms. It starts at 300 ms.",
+          "match": [
+            "release_ms"
+          ]
+        },
+        {
+          "name": "OUTPUT",
+          "does": "Adds gain after the compressor, from 0 to 20 dB. It starts at 0 dB.",
+          "match": [
+            "output_db"
+          ]
+        },
+        {
+          "name": "GR",
+          "does": "The red bar shows the gain reduction, from 0 to 20 dB.",
+          "match": [
+            ".mc-gr"
+          ]
+        },
+        {
+          "name": "IN/OUT",
+          "does": "The clear key puts the module in or out. It lights while the module is in. It starts in.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "compress a voice",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push the clear key until it lights.",
+            "Set COMP/L to 4.",
+            "Turn INPUT SENS. up until the GR bar shows 3 to 6 dB.",
+            "Turn RELEASE until the bar goes back between the phrases.",
+            "Turn OUTPUT up to give the lost level back."
+          ],
+          "result": "The red bar moves with the voice, and the .Compressed flow has a more equal level."
+        },
+        {
+          "title": "keep the attack of a drum",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Turn ATTACK up to 20 ms or more.",
+            "Turn RELEASE down until the bar goes back before the next stroke.",
+            "Turn INPUT SENS. until the bar shows the reduction that you want."
+          ],
+          "result": "The start of each stroke stays, and the sound after it is more equal."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The GR bar shows nothing.",
+          "cause": "INPUT SENS. is too low for this sound.",
+          "remedy": "Turn INPUT SENS. up."
+        },
+        {
+          "sign": "The sound pumps.",
+          "cause": "RELEASE is too short for this sound.",
+          "remedy": "Turn RELEASE up."
+        },
+        {
+          "sign": "The right channel drops when only the left is loud.",
+          "cause": "The loudest channel sets the gain of all channels.",
+          "remedy": "Give each channel its own flow and its own M406K."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    }
+  ]
+}

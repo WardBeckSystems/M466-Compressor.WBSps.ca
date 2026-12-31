@@ -38,6 +38,530 @@ router. In the chain of an input, they come after the modules of the FILTERS buc
 | **M466D** | The de-esser of the M466 | VU (what it takes off), SENS, MAKEUP, DS-NG, THLD, RANGE, RLS, DEESS key |
 | **M406K** | McCurdy compressor (homage to the McCurdy CP159) | INPUT SENS 0 … 30 dB, COMP/L 3, 4, 6, 12:1 and L, ATTACK 0.5 … 50 ms, RELEASE 50 … 3000 ms, OUTPUT 0 … +20 dB, red GR (gain reduction) bar, IN / OUT key |
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+- M466 Compressor - Limiter
+- M466M Compressor Meter
+- M467 Noise Gate
+- M406B Compressor/Limiter
+- M406M Compressor Meter
+- M466C Compressor
+- M466L Limiter
+- M466D De-esser
+- M406K McCURDY COMPRESSOR
+
+### M466 Compressor - Limiter
+
+#### What it is for
+
+The M466 makes loud and quiet sound more equal, and stops loud peaks. It is a compressor and a limiter in one module, with a de-esser for sharp S sounds. Use it on a voice, a mix or a programme.
+
+#### How it works
+
+The Audio Tap runs the M466 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Compressed at the end; the source flow does not change. The sound passes SENS, then the compressor, then the limiter. One detector works for all channels, so the stereo picture stays in place. The levels on the panel are in dB above −20 dBFS: 0 dB on the panel is −20 dBFS.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Compressed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **KEY** | In the drawer under the bottom screw. Selects the flow that the detector hears. It starts at KEY: itself. Pick a voice here and the module turns music down while the voice speaks. |
+| 3 | **12** | The amber lamp lights when the limiter takes 12 dB or more away. |
+| 4 | **6** | The green lamp lights when the limiter takes 6 dB or more away. |
+| 5 | **LIMIT THLD** | Sets the level at which the limiter starts, from 0 to +20 dB. It starts at +12 dB, which is −8 dBFS. |
+| 6 | **LIM** | The red key puts the limiter in or out. It starts in. The lamp above it lights when the limiter takes 1 dB or more away. |
+| 7 | **RLS, yellow** | Sets how fast the limiter lets go, from 0.1 to 5 s. It starts at 0.5 s. |
+| 8 | **SENS** | Sets the gain at the input, from −8 to +10 dB. It starts at 0 dB. More gain gives more compression and a louder output. |
+| 9 | **DS** | The black key makes the compressor a de-esser. The detector then hears only the band that DS-NG sets. It starts out. |
+| 10 | **GR/VU** | The white key selects what the M466M at the right shows in its position VU. Out shows the gain reduction, in shows the output. It starts out. |
+| 11 | **DS-NG** | Sets the frequency that the de-esser listens to, from 1 to 8 kHz. It starts at 4 kHz. It works only with DS in. |
+| 12 | **COMP THLD** | Sets the level at which the compressor starts, from −20 to 0 dB. It starts at −10 dB, which is −30 dBFS. |
+| 13 | **SLOPE** | Sets the ratio of the compressor, from 1.5:1 to 10:1. It starts at 2:1. |
+| 14 | **COMP** | The red key puts the compressor in or out. It starts in. The lamp above it lights when the compressor takes 1 dB or more away. |
+| 15 | **RLS, green** | Sets how fast the compressor lets go, from 0.1 to 5 s. It starts at 0.5 s. |
+| 16 | **INS** | The white key puts the whole module in or out. It starts in. When it is out, the sound goes straight through. |
+
+#### How to compress a voice
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Set INS, COMP and LIM in.
+3. On the M466M at the right, push GR.
+4. Turn COMP THLD down until the needle drops 3 to 6 dB on normal speech.
+5. Turn SLOPE up when loud words still jump out.
+6. Turn the green RLS until the needle comes back between the phrases.
+
+**Result:** The COMP lamp flashes with the voice, and the .Compressed flow has a more equal level.
+
+#### How to turn music down under a voice
+
+1. Push the bottom screw.
+2. Pick the music at RECEIVER.
+3. Pick the voice at KEY, then push the screw again.
+4. Set INS and COMP in.
+5. Turn COMP THLD down until the music drops when the voice speaks.
+6. Turn the green RLS up for a slower return of the music.
+
+**Result:** The music in the .Compressed flow goes down with each phrase and comes back after it.
+
+#### How to soften sharp S sounds
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Set INS, COMP and DS in.
+3. Turn DS-NG to the frequency that sounds sharp.
+4. Turn COMP THLD down until the COMP lamp lights on each S.
+
+**Result:** The COMP lamp lights on the S sounds and stays dark on the other sounds.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The COMP lamp never lights. | The sound is below COMP THLD, or COMP is out. | Push COMP in, then turn COMP THLD down or SENS up. |
+| The level drops when another programme plays. | KEY has a different flow, and the detector hears that flow. | Open the drawer and pick KEY: itself. |
+| The compressor works only on sharp sounds. | DS is in, so the detector hears only the DS-NG band. | Push DS out. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+#### Good to know
+
+- Each M466 has its M466M meter at the right.
+- Hold the model number to open the circuit board. It has the attack time and the knee of the compressor.
+
+### M466M Compressor Meter
+
+#### What it is for
+
+The M466M is the meter of the M466 at its left. It shows the output, the input or the gain reduction of that module. Use it while you set the M466.
+
+#### How it works
+
+The meter has no sound of its own and no RECEIVER. It reads the M466 at its left, so you pick the source there. The six keys select what the needle shows; only one is in at a time.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **VU meter** | Shows what the lit key selects. For levels, 0 VU is −20 dBFS. For the gain reduction, the needle rests at 0 and goes down. |
+| 2 | **OUT** | Shows the output of the M466. |
+| 3 | **IN** | Shows the input of the M466. |
+| 4 | **GR** | Shows the gain reduction of the compressor and the limiter together. The meter starts on this key. |
+| 5 | **VU** | Shows what the GR/VU key of the M466 selects. |
+| 6 | **GATE** | Shows the sound that the detector of the M466 hears, after SENS. |
+| 7 | **KEY** | Shows the level of the KEY flow of the M466. The needle rests when no KEY is picked. |
+| 8 | **GR lamp** | The red lamp lights when the M466 takes 1 dB or more away. |
+| 9 | **Masking tape** | A strip to write on. Click it to write, to colour it or to draw on it. |
+
+#### How to read how much the M466 takes away
+
+1. Pick the source on the M466 at the left.
+2. Push GR.
+3. Read the needle while the sound plays.
+
+**Result:** The needle drops as many dB as the M466 takes away, and the red lamp lights from 1 dB.
+
+#### How to compare the level before and after the M466
+
+1. Push IN and read the needle.
+2. Push OUT and read the needle again.
+3. Change SENS on the M466 until the two readings suit you.
+
+**Result:** The two readings show what the module does to the level.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The needle does not move on any key. | The M466 at the left has no source. | Pick a flow at RECEIVER of that M466. |
+| The needle rests on KEY. | The M466 has no KEY flow. | Pick a flow at KEY in the drawer of the M466, or push another key. |
+| The needle goes down on loud sound. | GR is in, and the meter shows gain reduction. | Push OUT to see the output level. |
+
+#### Good to know
+
+- The selected key and the tape stay in this browser.
+
+### M467 Noise Gate
+
+#### What it is for
+
+The M467 closes a channel when nobody speaks or plays. Use it to remove room noise, hum or spill from the pauses. It can also open one sound with another sound.
+
+#### How it works
+
+The Audio Tap runs the M467 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Gated at the end; the source flow does not change. When the sound is above THLD, the gate opens at once. When it falls below THLD, the gate turns the sound down by ATTEN. Each channel has its own gate. A KEY flow with one channel opens all gates.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Gated, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **KEY** | In the drawer under the bottom screw. Selects the flow that opens the gate. It starts at KEY: itself. |
+| 3 | **VU meter** | Shows the level of the output. 0 VU is −20 dBFS. |
+| 4 | **COMP TIE** | Three keys, 2, 1 and OFF, for a tie with a compressor. The module keeps the setting. It starts at OFF. |
+| 5 | **KEY knob** | Sets the gain of the sound that the gate listens to, from −20 to +20 dB. It starts at 0 dB. It does not change the output level. |
+| 6 | **GATE** | The green lamp lights while the gate is open. |
+| 7 | **ATTEN** | Sets how much the closed gate takes away, from 0 to 50 dB. It starts at 40 dB. |
+| 8 | **THLD** | Sets the level at which the gate opens, from −50 to 0 dB. It starts at −10 dB, which is −30 dBFS. |
+| 9 | **RLS** | Sets how slowly the gate closes, from 0.1 to 5 s. It starts at 0.5 s. |
+| 10 | **NG** | The red key puts the gate in or out. It starts in, and its lamp lights. When it is out, the sound goes straight through. |
+
+#### How to silence a microphone in the pauses
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push NG until its lamp lights.
+3. Let the talker be silent.
+4. Turn THLD up until the GATE lamp goes out.
+5. Let the talker speak, and look that GATE lights on each word.
+6. Turn RLS up when the ends of words are cut.
+
+**Result:** GATE lights with the voice, and the pauses of the .Gated flow are quiet.
+
+#### How to open a sound with another sound
+
+1. Push the bottom screw.
+2. Pick the sound at RECEIVER.
+3. Pick the sound that must open the gate at KEY, then push the screw again.
+4. Turn THLD until GATE lights with the key sound.
+5. Turn RLS for the length of the opening.
+
+**Result:** The .Gated flow sounds only while the key sound plays.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The gate cuts the start or the end of words. | THLD is too high, or RLS is too short. | Turn THLD down a little, then turn RLS up. |
+| GATE never goes out. | The noise is above THLD. | Turn THLD up, or turn the KEY knob down. |
+| GATE lights, but you hear no sound. | A KEY flow opens the gate while the source is silent. | Look at the IN bars in the drawer, and pick KEY: itself. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+#### Good to know
+
+- The gate does not hear rumble: a filter takes the lows out of its detector, not out of the sound.
+
+### M406B Compressor/Limiter
+
+#### What it is for
+
+The M406B makes the level of a voice or a programme more equal with a few switches. At the ratio L it is a limiter. Its settings have steps, so you can write them down and set them again.
+
+#### How it works
+
+The Audio Tap runs the M406B as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Compressed at the end; the source flow does not change. One detector hears the sum of all channels and turns them all down together. The threshold is in dBm; 0 dBm is −20 dBFS. The M406M at the right shows its work.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Compressed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **THRESHOLD** | Sets the level at which the compression starts, from +8 to −12 dBm in steps of 2 dB. It starts at 0 dBm. A lower value compresses more. |
+| 3 | **COMPRESSION** | Sets the ratio: 2, 3, 5 or 10 to 1, or L for limiting at 20 to 1. It starts at 2. |
+| 4 | **RECOVERY** | The ring sets the time in which the level comes back: ¼, ½, 1, 3 or 5 s. It starts at ½ s. |
+| 5 | **DE-ESS** | Makes the detector more sensitive to sharp sounds, by 0, 2, 4, 6 or 8 dB near 6 kHz. It starts at 0. |
+| 6 | **INSERT** | The white key puts the module in or out. It starts in. The red lamp above it lights while the module works. |
+
+#### How to compress an announcer
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push INSERT until the red lamp lights.
+3. On the M406M, set CP ON in.
+4. Set COMPRESSION to 3.
+5. Turn THRESHOLD toward −12 until the needle of the M406M drops on loud words.
+6. Set RECOVERY to ½ or 1.
+
+**Result:** The needle moves with the loud words, and the .Compressed flow is more equal.
+
+#### How to protect a feed from loud peaks
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push INSERT until the red lamp lights.
+3. Set COMPRESSION to L.
+4. Set THRESHOLD to the highest level that you want.
+5. Set RECOVERY to ¼.
+
+**Result:** Sound below the threshold does not change, and louder sound stays near the threshold.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The needle of the M406M does not drop. | THRESHOLD is above the level of the sound. | Turn THRESHOLD toward −12. |
+| The background gets louder in the pauses. | The level comes back too fast after loud words. | Set RECOVERY to 3 or 5. |
+| S sounds stay sharp. | The detector hears them less than the rest of the voice. | Set DE-ESS to 4 or higher. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+#### Good to know
+
+- The module takes 25 dB away at the most.
+
+### M406M Compressor Meter
+
+#### What it is for
+
+The M406M is the meter of the M406B at its left. It shows the gain reduction or the output level. Use it while you set the M406B.
+
+#### How it works
+
+The meter has no sound of its own and no RECEIVER. It reads the M406B at its left, so you pick the source there.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **VU meter** | Shows the gain reduction with CP ON in, and the output level with CP ON out. |
+| 2 | **CP ON** | The yellow key selects what the needle shows. It starts in, for the gain reduction. Its lamp lights when the M406B takes 1 dB or more away. |
+| 3 | **VU CAL** | The upper knob sets the level that reads 0 VU, from −24 to −14 dBFS. It starts at −20 dBFS. The panel has no lettering for it. |
+| 4 | **GR SCALE** | The lower knob sets how far the needle moves for the gain reduction, from ×1 to ×2. It starts at ×1. The panel has no lettering for it. |
+| 5 | **Masking tape** | A strip to write on. Click it to write, to colour it or to draw on it. |
+
+#### How to read the gain reduction
+
+1. Pick the source on the M406B at the left.
+2. Push CP ON in.
+3. Read the needle while the sound plays.
+
+**Result:** The needle drops when the M406B compresses, and the lamp in CP ON lights.
+
+#### How to set the zero of the meter
+
+1. Send a steady tone at your line-up level through the M406B.
+2. Push CP ON out.
+3. Turn VU CAL until the needle reads 0 VU.
+
+**Result:** The needle stands at 0 VU for your line-up level.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The needle drops when the sound is loud. | CP ON is in, and the meter shows gain reduction. | Push CP ON out to see the output. |
+| The needle does not move. | The M406B at the left has no source. | Pick a flow at RECEIVER of that M406B. |
+| The gain reduction reads too much. | GR SCALE is above ×1. | Turn GR SCALE back to ×1. |
+
+### M466C Compressor
+
+#### What it is for
+
+The M466C is the compressor of the M466 alone, with its own meter and a make-up gain. Use it when you need compression without a limiter.
+
+#### How it works
+
+The Audio Tap runs the M466C as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Compressed at the end; the source flow does not change. One detector works for all channels, so the stereo picture stays in place. The sound passes SENS, the compressor and then MAKEUP. On the panel, 0 dB is −20 dBFS.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Compressed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **KEY** | In the drawer under the bottom screw. Selects the flow that the detector hears. It starts at KEY: itself. Another flow here turns this sound down when the other sound plays. |
+| 3 | **VU meter** | Shows the gain reduction or the output, as GR/VU selects. For the output, 0 VU is −20 dBFS. |
+| 4 | **SENS** | Sets the gain at the input, from −8 to +10 dB. It starts at 0 dB. More gain gives more compression. |
+| 5 | **GR/VU** | The white key selects the meter: out for the gain reduction, in for the output. It starts out. |
+| 6 | **MAKEUP** | Adds gain after the compressor, from 0 to 20 dB. It starts at 0 dB. |
+| 7 | **COMP THLD** | Sets the level at which the compression starts, from −20 to 0 dB. It starts at −10 dB, which is −30 dBFS. |
+| 8 | **SLOPE** | Sets the ratio, from 1.5:1 to 10:1. It starts at 2:1. |
+| 9 | **RLS** | Sets how fast the level comes back, from 0.1 to 5 s. It starts at 0.5 s. |
+| 10 | **COMP** | The red key puts the module in or out. It starts in. The lamp lights when the compressor takes 1 dB or more away. |
+
+#### How to make a mix more equal
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push COMP in and GR/VU out.
+3. Turn COMP THLD down until the needle drops 3 to 6 dB.
+4. Turn RLS until the needle comes back between loud parts.
+5. Push GR/VU in and read the output.
+6. Turn MAKEUP up until the output has its old level.
+
+**Result:** The .Compressed flow has the same level as before, with less difference between loud and quiet.
+
+#### How to turn music down under a voice
+
+1. Push the bottom screw.
+2. Pick the music at RECEIVER.
+3. Pick the voice at KEY, then push the screw again.
+4. Turn COMP THLD down until the music drops when the voice speaks.
+5. Turn SLOPE up for a deeper drop.
+
+**Result:** The music goes down with each phrase and comes back after it.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The output is too loud and distorts. | MAKEUP adds more gain than the compressor takes away. | Turn MAKEUP down, and read the output with GR/VU in. |
+| The COMP lamp stays dark. | The sound is below COMP THLD. | Turn COMP THLD down, or turn SENS up. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+#### Good to know
+
+- Hold the model number to open the circuit board. It has the attack time and the knee.
+
+### M466L Limiter
+
+#### What it is for
+
+The M466L stops peaks above a level that you set. It has two limiters: a fast limiter with a threshold, and a TRUE PEAK limiter with a ceiling. Use TRUE PEAK for a programme that must not go above a delivery level.
+
+#### How it works
+
+The Audio Tap runs the M466L as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Limited at the end; the source flow does not change. TRUE PEAK selects the limiter. With TRUE PEAK out, the sound passes SENS, the limiter and MAKEUP. With TRUE PEAK in, it passes DRIVE and a limiter that looks ahead, and it never exceeds CEILING. True peak is the highest level between the samples, in dBTP.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Limited, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **KEY** | In the drawer under the bottom screw. Selects the flow that the detector hears. It starts at KEY: itself. It has no effect with TRUE PEAK in. |
+| 3 | **VU meter** | Shows the level of the output. 0 VU is −20 dBFS. |
+| 4 | **SENS** | Sets the gain at the input, from −8 to +10 dB. It starts at 0 dB. It works only with TRUE PEAK out. |
+| 5 | **12** | The amber lamp lights when the limiter takes 12 dB or more away. |
+| 6 | **6** | The green lamp lights when the limiter takes 6 dB or more away. |
+| 7 | **MAKEUP** | Adds gain after the limiter, from 0 to 20 dB. It starts at 0 dB. It works only with TRUE PEAK out. |
+| 8 | **LIMIT THLD** | Sets the level at which the limiter starts, from 0 to +20 dB above −20 dBFS. It starts at +12 dB. It works only with TRUE PEAK out. |
+| 9 | **RLS s** | Sets how fast the limiter lets go, from 0.1 to 5 s. It starts at 0.5 s. It works only with TRUE PEAK out. |
+| 10 | **TRUE PEAK** | The white key selects the limiter with the ceiling. It starts out. The green lamp lights while it is in. |
+| 11 | **CEILING** | Sets the highest true peak of the output, from −12 to 0 dBTP. It starts at −1 dBTP. It works only with TRUE PEAK in. |
+| 12 | **AHEAD ms** | Sets how far the limiter looks ahead, from 0.5 to 5 ms. It starts at 1.5 ms. The output is late by this time. It works only with TRUE PEAK in. |
+| 13 | **LINK** | Limits all channels together, so the stereo picture stays in place. It starts in. It works only with TRUE PEAK in. |
+| 14 | **DRIVE dB** | Adds gain before the limiter, from 0 to 20 dB. It starts at 0 dB. It works only with TRUE PEAK in. |
+| 15 | **RLS ms** | Sets how fast the limiter lets go, from 10 to 1000 ms. It starts at 100 ms. It works only with TRUE PEAK in. |
+| 16 | **LIM** | The red key puts the module in or out. It starts in. The lamp lights when the limiter takes 1 dB or more away. |
+
+#### How to hold a programme below a true peak level
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push LIM in.
+3. Push TRUE PEAK until the green lamp lights.
+4. Turn CEILING to the highest level of your delivery rule.
+5. Turn DRIVE up until the LIM lamp lights only on the loudest parts.
+
+**Result:** The .Limited flow never exceeds CEILING.
+
+#### How to catch loud peaks with the fast limiter
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push LIM in and TRUE PEAK out.
+3. Turn LIMIT THLD down until the LIM lamp lights on the peaks.
+4. Turn RLS s up when the level pumps.
+5. Turn MAKEUP up when the output is too quiet.
+
+**Result:** The lamp 6 lights only on the loudest peaks.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| CEILING, AHEAD, LINK, DRIVE and RLS ms do nothing. | TRUE PEAK is out. | Push TRUE PEAK until the green lamp lights. |
+| SENS, LIMIT THLD, RLS s, MAKEUP and KEY do nothing. | TRUE PEAK is in. | Use DRIVE, CEILING and RLS ms, or push TRUE PEAK out. |
+| The sound is dull and the lamp 12 stays lit. | The limiter works all the time. | Turn DRIVE or SENS down until the lamp lights only on peaks. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+### M466D De-esser
+
+#### What it is for
+
+The M466D makes sharp S and SH sounds softer. Use it on a voice that hurts the ear in the high tones.
+
+#### How it works
+
+The Audio Tap runs the M466D as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .DeEssed at the end; the source flow does not change. The detector hears only a band around DS-NG. When that band is too loud, the module turns the whole signal down for a short time.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .DeEssed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **VU meter** | Shows how much the module takes away. The needle drops on each S. |
+| 3 | **SENS** | Sets the gain at the input, from −8 to +10 dB. It starts at 0 dB. |
+| 4 | **MAKEUP** | Adds gain at the output, from 0 to 20 dB. It starts at 0 dB. |
+| 5 | **DS-NG** | Sets the frequency that the detector hears, from 1 to 8 kHz. It starts at 4 kHz. |
+| 6 | **THLD** | Sets the level of the band at which the module starts, from −20 to 0 dB above −20 dBFS. It starts at −12 dB. |
+| 7 | **RANGE** | Sets how hard the module turns the S down, from 1.5:1 to 10:1. It starts at 5:1. |
+| 8 | **RLS** | Sets how fast the level comes back, from 0.1 to 5 s. It starts at 0.5 s. |
+| 9 | **DEESS** | The red key puts the module in or out. It starts in. The lamp lights when the module takes 1 dB or more away. |
+
+#### How to soften the S sounds of a voice
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push DEESS in.
+3. Let the talker say words with many S sounds.
+4. Turn THLD toward −20 until the DEESS lamp lights.
+5. Turn DS-NG until the lamp lights most on the S sounds.
+6. Turn THLD up until the other sounds do not light the lamp.
+
+**Result:** The DEESS lamp lights only on S and SH, and the .DeEssed flow is softer there.
+
+#### How to keep the voice natural
+
+1. Listen to the .DeEssed flow at an M470W.
+2. Turn RANGE down when the S sounds weak.
+3. Turn RLS down when the word after the S is too quiet.
+
+**Result:** The S is softer, and the voice after it has its full level.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The whole voice gets quieter. | THLD is too low, and the module works on all sounds. | Turn THLD toward 0. |
+| The lamp lights, but the S stays sharp. | DS-NG is not at the sharp frequency. | Turn DS-NG slowly and listen for the best place. |
+| The controls move, but the sound does not change. | You listen to the source flow, or DEESS is out. | Pick the .DeEssed flow at the listener, and push DEESS until its lamp lights. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+### M406K McCURDY COMPRESSOR
+
+#### What it is for
+
+The M406K is a compressor with a bar for the gain reduction. You turn the sound into it with one knob. Use it on a voice, an instrument or a mix that needs a more equal level.
+
+#### How it works
+
+The Audio Tap runs the M406K as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Compressed at the end; the source flow does not change. The loudest sample of all channels sets the gain of all channels. INPUT SENS. sets how early the compression starts, and OUTPUT adds gain after it.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Compressed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **INPUT SENS.** | Sets the sensitivity, from 0 to 30 dB. It starts at 12 dB: the compression then starts at −18 dBFS. A higher value compresses more. |
+| 3 | **COMP/L** | Sets the ratio: 3, 4, 6 or 12 to 1, or L for limiting. It starts at 4. |
+| 4 | **ATTACK** | Sets how fast the module turns down, from 0.5 to 50 ms. It starts at 5 ms. |
+| 5 | **RELEASE** | Sets how fast the level comes back, from 50 to 3000 ms. It starts at 300 ms. |
+| 6 | **OUTPUT** | Adds gain after the compressor, from 0 to 20 dB. It starts at 0 dB. |
+| 7 | **GR** | The red bar shows the gain reduction, from 0 to 20 dB. |
+| 8 | **IN/OUT** | The clear key puts the module in or out. It lights while the module is in. It starts in. |
+
+#### How to compress a voice
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push the clear key until it lights.
+3. Set COMP/L to 4.
+4. Turn INPUT SENS. up until the GR bar shows 3 to 6 dB.
+5. Turn RELEASE until the bar goes back between the phrases.
+6. Turn OUTPUT up to give the lost level back.
+
+**Result:** The red bar moves with the voice, and the .Compressed flow has a more equal level.
+
+#### How to keep the attack of a drum
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Turn ATTACK up to 20 ms or more.
+3. Turn RELEASE down until the bar goes back before the next stroke.
+4. Turn INPUT SENS. until the bar shows the reduction that you want.
+
+**Result:** The start of each stroke stays, and the sound after it is more equal.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The GR bar shows nothing. | INPUT SENS. is too low for this sound. | Turn INPUT SENS. up. |
+| The sound pumps. | RELEASE is too short for this sound. | Turn RELEASE up. |
+| The right channel drops when only the left is loud. | The loudest channel sets the gain of all channels. | Give each channel its own flow and its own M406K. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->
