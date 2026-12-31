@@ -6,32 +6,32 @@
    "unit": "api",
    "status": "skipped",
    "why": "--no-api",
-   "date": "2026-12-26T18:19:39Z",
-   "fingerprint": "f35fff014cdbd9e4a39b5a0332b58eb0f17e60672ec488f41c29346f6bdc5b7f",
-   "shellCommit": "e5939b927be67392c8cd1bfc35970b674c0579ad",
-   "moduleCommit": "277ff62b15d8313e4a61cd960f91dff9b89ec353",
+   "date": "2026-12-31T19:33:04Z",
+   "fingerprint": "f651b09deb302f1a4a7163e971c57fd22000fc4778fcf2c7864d373c84943c7a",
+   "shellCommit": "d7595f9c8616b9f7eef14dcadcb651ff5351822b",
+   "moduleCommit": "be8016824504619c5d41e44ba6131e7afcb2c312",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "8e6e926aa667"
+   "dependencies": "f00253e61f88"
   },
   "checks": {
    "format": 1,
    "unit": "checks",
    "status": "skipped",
    "why": "none listed",
-   "date": "2026-12-26T18:19:39Z",
-   "fingerprint": "f35fff014cdbd9e4a39b5a0332b58eb0f17e60672ec488f41c29346f6bdc5b7f",
-   "shellCommit": "e5939b927be67392c8cd1bfc35970b674c0579ad",
-   "moduleCommit": "277ff62b15d8313e4a61cd960f91dff9b89ec353",
+   "date": "2026-12-31T23:38:22Z",
+   "fingerprint": "f651b09deb302f1a4a7163e971c57fd22000fc4778fcf2c7864d373c84943c7a",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "be8016824504619c5d41e44ba6131e7afcb2c312",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "8e6e926aa667"
+   "dependencies": "f00253e61f88"
   },
   "face": {
    "format": 1,
@@ -48,7 +48,7 @@
     "vite": "8.3.8"
    },
    "settings": "{\"golden\":true,\"size\":\"1900x1050\"}",
-   "dependencies": "9104c044d844",
+   "dependencies": "679372a8403c",
    "payload": {
     "golden": "PASS",
     "why": "3 view(s) as stored"
@@ -59,91 +59,52 @@
    "unit": "golden",
    "status": "pass",
    "why": "3 view(s) as stored",
-   "date": "2026-12-26T18:19:39Z",
-   "fingerprint": "f35fff014cdbd9e4a39b5a0332b58eb0f17e60672ec488f41c29346f6bdc5b7f",
-   "shellCommit": "e5939b927be67392c8cd1bfc35970b674c0579ad",
-   "moduleCommit": "277ff62b15d8313e4a61cd960f91dff9b89ec353",
+   "date": "2026-12-31T23:38:22Z",
+   "fingerprint": "f651b09deb302f1a4a7163e971c57fd22000fc4778fcf2c7864d373c84943c7a",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "be8016824504619c5d41e44ba6131e7afcb2c312",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "8e6e926aa667"
+   "dependencies": "f00253e61f88"
   },
   "links": {
    "format": 1,
    "unit": "links",
    "status": "pass",
-   "why": "4 pages, 52 links, external skipped",
-   "date": "2026-12-26T18:19:39Z",
-   "fingerprint": "f35fff014cdbd9e4a39b5a0332b58eb0f17e60672ec488f41c29346f6bdc5b7f",
-   "shellCommit": "e5939b927be67392c8cd1bfc35970b674c0579ad",
-   "moduleCommit": "277ff62b15d8313e4a61cd960f91dff9b89ec353",
+   "why": "4 pages (built-in check: relative paths; no anchors, no outside hosts)",
+   "date": "2026-12-31T23:38:22Z",
+   "fingerprint": "f651b09deb302f1a4a7163e971c57fd22000fc4778fcf2c7864d373c84943c7a",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "be8016824504619c5d41e44ba6131e7afcb2c312",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "8e6e926aa667"
+   "dependencies": "f00253e61f88"
   },
   "rust": {
    "format": 1,
    "unit": "rust",
    "status": "skipped",
    "why": "--no-rust",
-   "date": "2026-12-26T18:19:39Z",
-   "fingerprint": "f35fff014cdbd9e4a39b5a0332b58eb0f17e60672ec488f41c29346f6bdc5b7f",
-   "shellCommit": "e5939b927be67392c8cd1bfc35970b674c0579ad",
-   "moduleCommit": "277ff62b15d8313e4a61cd960f91dff9b89ec353",
+   "date": "2026-12-31T19:33:04Z",
+   "fingerprint": "f651b09deb302f1a4a7163e971c57fd22000fc4778fcf2c7864d373c84943c7a",
+   "shellCommit": "d7595f9c8616b9f7eef14dcadcb651ff5351822b",
+   "moduleCommit": "be8016824504619c5d41e44ba6131e7afcb2c312",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "8e6e926aa667"
+   "dependencies": "f00253e61f88"
   }
  },
  "sets": {
-  "8e6e926aa667": [
-   "SUB MODULE - Compressor.WBSps.ca/.github/workflows/links.yml",
-   "SUB MODULE - Compressor.WBSps.ca/.github/workflows/module-test.yml",
-   "SUB MODULE - Compressor.WBSps.ca/LICENSE",
-   "SUB MODULE - Compressor.WBSps.ca/NOTICE",
-   "SUB MODULE - Compressor.WBSps.ca/README.md",
-   "SUB MODULE - Compressor.WBSps.ca/TEST.md",
-   "SUB MODULE - Compressor.WBSps.ca/docs/bucket.png",
-   "SUB MODULE - Compressor.WBSps.ca/docs/example.rs",
-   "SUB MODULE - Compressor.WBSps.ca/docs/front-m406b.png",
-   "SUB MODULE - Compressor.WBSps.ca/docs/front-m406m.png",
-   "SUB MODULE - Compressor.WBSps.ca/docs/front-m466c.png",
-   "SUB MODULE - Compressor.WBSps.ca/docs/front-m466d.png",
-   "SUB MODULE - Compressor.WBSps.ca/docs/front-m466l.png",
-   "SUB MODULE - Compressor.WBSps.ca/docs/front-m466m.png",
-   "SUB MODULE - Compressor.WBSps.ca/docs/front-m467.png",
-   "SUB MODULE - Compressor.WBSps.ca/docs/front.png",
-   "SUB MODULE - Compressor.WBSps.ca/docs/pcb.png",
-   "SUB MODULE - Compressor.WBSps.ca/midi/README.md",
-   "SUB MODULE - Compressor.WBSps.ca/midi/profile.json",
-   "SUB MODULE - Compressor.WBSps.ca/module-interface.json",
-   "SUB MODULE - Compressor.WBSps.ca/module.json",
-   "SUB MODULE - Compressor.WBSps.ca/test/golden/compressor-2.json",
-   "SUB MODULE - Compressor.WBSps.ca/test/golden/compressor-3.json",
-   "SUB MODULE - Compressor.WBSps.ca/test/golden/compressor.json",
-   "SUB MODULE - Compressor.WBSps.ca/test/module-test.json",
-   "SUB MODULE - Compressor.WBSps.ca/test/run.mjs",
-   "SUB MODULE - Compressor.WBSps.ca/web/M406B.ts",
-   "SUB MODULE - Compressor.WBSps.ca/web/M406K-look.ts",
-   "SUB MODULE - Compressor.WBSps.ca/web/M406K.css",
-   "SUB MODULE - Compressor.WBSps.ca/web/M406K.ts",
-   "SUB MODULE - Compressor.WBSps.ca/web/M406M.ts",
-   "SUB MODULE - Compressor.WBSps.ca/web/M466.ts",
-   "SUB MODULE - Compressor.WBSps.ca/web/M466M.ts",
-   "SUB MODULE - Compressor.WBSps.ca/web/M466parts.ts",
-   "SUB MODULE - Compressor.WBSps.ca/web/M467.ts",
-   "SUB MODULE - Compressor.WBSps.ca/web/index.ts",
-   "SUB MODULE - Compressor.WBSps.ca/web/kit.ts"
-  ],
-  "9104c044d844": [
+  "679372a8403c": [
    "SUB MODULE - AES70.WBSps.ca/module.json",
    "SUB MODULE - ANC.WBSps.ca/web/captions.ts",
    "SUB MODULE - Audio-Flux-Capacitor.WBSps.ca/web/flux-capacitor.ts",
@@ -812,6 +773,49 @@
    "src/views/xtm/skins/wbs/vintage-center.ts",
    "src/views/xtm/skins/wbs/vintage-defs.ts",
    "tree:Placements.WBSps.ca"
+  ],
+  "f00253e61f88": [
+   "SUB MODULE - Compressor.WBSps.ca/.github/complexity-baseline.json",
+   "SUB MODULE - Compressor.WBSps.ca/.github/complexity-gate.json",
+   "SUB MODULE - Compressor.WBSps.ca/.github/workflows/complexity.yml",
+   "SUB MODULE - Compressor.WBSps.ca/.github/workflows/links.yml",
+   "SUB MODULE - Compressor.WBSps.ca/.github/workflows/module-test.yml",
+   "SUB MODULE - Compressor.WBSps.ca/LICENSE",
+   "SUB MODULE - Compressor.WBSps.ca/NOTICE",
+   "SUB MODULE - Compressor.WBSps.ca/README.md",
+   "SUB MODULE - Compressor.WBSps.ca/TEST.md",
+   "SUB MODULE - Compressor.WBSps.ca/docs/bucket.png",
+   "SUB MODULE - Compressor.WBSps.ca/docs/example.rs",
+   "SUB MODULE - Compressor.WBSps.ca/docs/front-m406b.png",
+   "SUB MODULE - Compressor.WBSps.ca/docs/front-m406m.png",
+   "SUB MODULE - Compressor.WBSps.ca/docs/front-m466c.png",
+   "SUB MODULE - Compressor.WBSps.ca/docs/front-m466d.png",
+   "SUB MODULE - Compressor.WBSps.ca/docs/front-m466l.png",
+   "SUB MODULE - Compressor.WBSps.ca/docs/front-m466m.png",
+   "SUB MODULE - Compressor.WBSps.ca/docs/front-m467.png",
+   "SUB MODULE - Compressor.WBSps.ca/docs/front.png",
+   "SUB MODULE - Compressor.WBSps.ca/docs/pcb.png",
+   "SUB MODULE - Compressor.WBSps.ca/manual.json",
+   "SUB MODULE - Compressor.WBSps.ca/midi/README.md",
+   "SUB MODULE - Compressor.WBSps.ca/midi/profile.json",
+   "SUB MODULE - Compressor.WBSps.ca/module-interface.json",
+   "SUB MODULE - Compressor.WBSps.ca/module.json",
+   "SUB MODULE - Compressor.WBSps.ca/test/golden/compressor-2.json",
+   "SUB MODULE - Compressor.WBSps.ca/test/golden/compressor-3.json",
+   "SUB MODULE - Compressor.WBSps.ca/test/golden/compressor.json",
+   "SUB MODULE - Compressor.WBSps.ca/test/module-test.json",
+   "SUB MODULE - Compressor.WBSps.ca/test/run.mjs",
+   "SUB MODULE - Compressor.WBSps.ca/web/M406B.ts",
+   "SUB MODULE - Compressor.WBSps.ca/web/M406K-look.ts",
+   "SUB MODULE - Compressor.WBSps.ca/web/M406K.css",
+   "SUB MODULE - Compressor.WBSps.ca/web/M406K.ts",
+   "SUB MODULE - Compressor.WBSps.ca/web/M406M.ts",
+   "SUB MODULE - Compressor.WBSps.ca/web/M466.ts",
+   "SUB MODULE - Compressor.WBSps.ca/web/M466M.ts",
+   "SUB MODULE - Compressor.WBSps.ca/web/M466parts.ts",
+   "SUB MODULE - Compressor.WBSps.ca/web/M467.ts",
+   "SUB MODULE - Compressor.WBSps.ca/web/index.ts",
+   "SUB MODULE - Compressor.WBSps.ca/web/kit.ts"
   ]
  }
 }
