@@ -1,6 +1,6 @@
 # MIDI 2.0 profile: Compressor.WBSps.ca
 
-Draft, under the development manufacturer identifier 7D. Written by `tools/midi2_profiles.py`; do not edit by hand.
+Draft, under the development manufacturer identifier 7D. Written by `midi2_profiles.py` of the site building tools; do not edit by hand.
 
 ## Profile messages (universal System Exclusive sub-ID 2)
 
@@ -15,7 +15,49 @@ Draft, under the development manufacturer identifier 7D. Written by `tools/midi2
 
 ## racks (bucket CONTROL, 19)
 
-Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
+Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, X-State, X-ParameterList, X-Blocks.
+
+The order is that of every control protocol of the Tap: the inputs, then the named parameters, then bare numbered controls.
+
+### Inputs (source connected, signal state, level)
+
+| Parameter | Kind |
+|---|---|
+| `inputs/racks/mNb-read-N/source` | text |
+| `inputs/racks/mNb-read-N/state` | enum |
+| `inputs/racks/mNb-read-N/level_db` | number |
+| `inputs/racks/mNk-read-N/source` | text |
+| `inputs/racks/mNk-read-N/state` | enum |
+| `inputs/racks/mNk-read-N/level_db` | number |
+| `inputs/racks/mN-read-N/source` | text |
+| `inputs/racks/mN-read-N/state` | enum |
+| `inputs/racks/mN-read-N/level_db` | number |
+| `inputs/racks/mN_N-read-N/source` | text |
+| `inputs/racks/mN_N-read-N/state` | enum |
+| `inputs/racks/mN_N-read-N/level_db` | number |
+| `inputs/racks/mNc-read-N/source` | text |
+| `inputs/racks/mNc-read-N/state` | enum |
+| `inputs/racks/mNc-read-N/level_db` | number |
+| `inputs/racks/mNd-read-N/source` | text |
+| `inputs/racks/mNd-read-N/state` | enum |
+| `inputs/racks/mNd-read-N/level_db` | number |
+| `inputs/racks/mNl-read-N/source` | text |
+| `inputs/racks/mNl-read-N/state` | enum |
+| `inputs/racks/mNl-read-N/level_db` | number |
+| `inputs/racks/mNr-read-N/source` | text |
+| `inputs/racks/mNr-read-N/state` | enum |
+| `inputs/racks/mNr-read-N/level_db` | number |
+| `inputs/racks/mNs-read-N/source` | text |
+| `inputs/racks/mNs-read-N/state` | enum |
+| `inputs/racks/mNs-read-N/level_db` | number |
+| `inputs/racks/mNx-read-N/source` | text |
+| `inputs/racks/mNx-read-N/state` | enum |
+| `inputs/racks/mNx-read-N/level_db` | number |
+| `inputs/racks/mNe-read-N/source` | text |
+| `inputs/racks/mNe-read-N/state` | enum |
+| `inputs/racks/mNe-read-N/level_db` | number |
+
+### Parameters
 
 | Parameter | Kind |
 |---|---|
@@ -195,5 +237,7 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m467e/ratio` | number |
 | `racks/m467e/release_ms` | number |
 | `racks/m467e/thld_db` | number |
+
+An input reads `null` when nothing is connected, `connected` when the Tap does not measure it, `silent` or `active` when it does. A level is given only while the state is `active`.
 
 A further copy of a rack module is `racks/<module>-<number>/...`, with the same parameters.

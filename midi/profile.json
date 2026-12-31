@@ -46,11 +46,289 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State"
+        "X-State",
+        "X-ParameterList",
+        "X-Blocks"
       ],
       "parameters": [
         {
+          "path": "inputs/racks/mNb-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mNb-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mNb-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
+          "path": "inputs/racks/mNk-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mNk-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mNk-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
+          "path": "inputs/racks/mN-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mN-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mN-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
+          "path": "inputs/racks/mN_N-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mN_N-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mN_N-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
+          "path": "inputs/racks/mNc-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mNc-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mNc-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
+          "path": "inputs/racks/mNd-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mNd-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mNd-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
+          "path": "inputs/racks/mNl-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mNl-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mNl-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
+          "path": "inputs/racks/mNr-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mNr-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mNr-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
+          "path": "inputs/racks/mNs-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mNs-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mNs-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
+          "path": "inputs/racks/mNx-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mNx-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mNx-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
+          "path": "inputs/racks/mNe-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mNe-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mNe-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
           "path": "racks/m406b/de_ess",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 4.0,
@@ -59,24 +337,29 @@
         },
         {
           "path": "racks/m406b/de_ess_db",
+          "group": "parameter",
           "kind": "number",
           "step": 0.0,
           "unit": "dB"
         },
         {
           "path": "racks/m406b/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m406b/meter_vu",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m406b/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m406b/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -85,6 +368,7 @@
         },
         {
           "path": "racks/m406b/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -93,6 +377,7 @@
         },
         {
           "path": "racks/m406b/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -101,6 +386,7 @@
         },
         {
           "path": "racks/m406b/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -109,12 +395,14 @@
         },
         {
           "path": "racks/m406b/ratio",
+          "group": "parameter",
           "kind": "number",
           "step": 0.0,
           "unit": ""
         },
         {
           "path": "racks/m406b/recovery",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 4.0,
@@ -123,12 +411,14 @@
         },
         {
           "path": "racks/m406b/recovery_s",
+          "group": "parameter",
           "kind": "number",
           "step": 0.0,
           "unit": "s"
         },
         {
           "path": "racks/m406b/slope",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 4.0,
@@ -137,6 +427,7 @@
         },
         {
           "path": "racks/m406b/threshold",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 10.0,
@@ -145,12 +436,14 @@
         },
         {
           "path": "racks/m406b/threshold_dbm",
+          "group": "parameter",
           "kind": "number",
           "step": 0.0,
           "unit": "dBm"
         },
         {
           "path": "racks/m406k/attack_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 0.5,
           "max": 50.0,
@@ -159,6 +452,7 @@
         },
         {
           "path": "racks/m406k/comp_l",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 4.0,
@@ -167,14 +461,17 @@
         },
         {
           "path": "racks/m406k/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m406k/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m406k/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -183,6 +480,7 @@
         },
         {
           "path": "racks/m406k/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -191,6 +489,7 @@
         },
         {
           "path": "racks/m406k/output_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -199,6 +498,7 @@
         },
         {
           "path": "racks/m406k/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -207,6 +507,7 @@
         },
         {
           "path": "racks/m406k/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -215,6 +516,7 @@
         },
         {
           "path": "racks/m406k/release_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 50.0,
           "max": 3000.0,
@@ -223,6 +525,7 @@
         },
         {
           "path": "racks/m406k/sens_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 30.0,
@@ -231,16 +534,19 @@
         },
         {
           "path": "racks/m406k/threshold_dbfs",
+          "group": "parameter",
           "kind": "number",
           "step": 0.0,
           "unit": "dBFS"
         },
         {
           "path": "racks/m466/comp",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466/comp_att_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 0.1,
           "max": 100.0,
@@ -249,6 +555,7 @@
         },
         {
           "path": "racks/m466/comp_rls_s",
+          "group": "parameter",
           "kind": "number",
           "min": 0.1,
           "max": 5.0,
@@ -257,6 +564,7 @@
         },
         {
           "path": "racks/m466/comp_thld_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 0.0,
@@ -265,10 +573,12 @@
         },
         {
           "path": "racks/m466/de_ess",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466/ds_hz",
+          "group": "parameter",
           "kind": "number",
           "min": 1000.0,
           "max": 8000.0,
@@ -277,10 +587,12 @@
         },
         {
           "path": "racks/m466/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466/knee_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -289,10 +601,12 @@
         },
         {
           "path": "racks/m466/lim",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466/lim_rls_s",
+          "group": "parameter",
           "kind": "number",
           "min": 0.1,
           "max": 5.0,
@@ -301,6 +615,7 @@
         },
         {
           "path": "racks/m466/lim_thld_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -309,14 +624,17 @@
         },
         {
           "path": "racks/m466/meter_vu",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -325,6 +643,7 @@
         },
         {
           "path": "racks/m466/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -333,6 +652,7 @@
         },
         {
           "path": "racks/m466/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -341,6 +661,7 @@
         },
         {
           "path": "racks/m466/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -349,6 +670,7 @@
         },
         {
           "path": "racks/m466/sens_db",
+          "group": "parameter",
           "kind": "number",
           "min": -8.0,
           "max": 10.0,
@@ -357,6 +679,7 @@
         },
         {
           "path": "racks/m466/slope",
+          "group": "parameter",
           "kind": "number",
           "min": 1.5,
           "max": 10.0,
@@ -365,6 +688,7 @@
         },
         {
           "path": "racks/m466c/comp_att_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 0.1,
           "max": 100.0,
@@ -373,6 +697,7 @@
         },
         {
           "path": "racks/m466c/comp_rls_s",
+          "group": "parameter",
           "kind": "number",
           "min": 0.1,
           "max": 5.0,
@@ -381,6 +706,7 @@
         },
         {
           "path": "racks/m466c/comp_thld_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 0.0,
@@ -389,10 +715,12 @@
         },
         {
           "path": "racks/m466c/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466c/knee_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -401,6 +729,7 @@
         },
         {
           "path": "racks/m466c/makeup_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -409,14 +738,17 @@
         },
         {
           "path": "racks/m466c/meter_vu",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466c/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466c/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -425,6 +757,7 @@
         },
         {
           "path": "racks/m466c/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -433,6 +766,7 @@
         },
         {
           "path": "racks/m466c/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -441,6 +775,7 @@
         },
         {
           "path": "racks/m466c/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -449,6 +784,7 @@
         },
         {
           "path": "racks/m466c/sens_db",
+          "group": "parameter",
           "kind": "number",
           "min": -8.0,
           "max": 10.0,
@@ -457,6 +793,7 @@
         },
         {
           "path": "racks/m466c/slope",
+          "group": "parameter",
           "kind": "number",
           "min": 1.5,
           "max": 10.0,
@@ -465,6 +802,7 @@
         },
         {
           "path": "racks/m466d/comp_rls_s",
+          "group": "parameter",
           "kind": "number",
           "min": 0.1,
           "max": 5.0,
@@ -473,6 +811,7 @@
         },
         {
           "path": "racks/m466d/comp_thld_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 0.0,
@@ -481,6 +820,7 @@
         },
         {
           "path": "racks/m466d/ds_hz",
+          "group": "parameter",
           "kind": "number",
           "min": 1000.0,
           "max": 8000.0,
@@ -489,10 +829,12 @@
         },
         {
           "path": "racks/m466d/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466d/makeup_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -501,10 +843,12 @@
         },
         {
           "path": "racks/m466d/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466d/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -513,6 +857,7 @@
         },
         {
           "path": "racks/m466d/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -521,6 +866,7 @@
         },
         {
           "path": "racks/m466d/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -529,6 +875,7 @@
         },
         {
           "path": "racks/m466d/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -537,6 +884,7 @@
         },
         {
           "path": "racks/m466d/sens_db",
+          "group": "parameter",
           "kind": "number",
           "min": -8.0,
           "max": 10.0,
@@ -545,6 +893,7 @@
         },
         {
           "path": "racks/m466d/slope",
+          "group": "parameter",
           "kind": "number",
           "min": 1.5,
           "max": 10.0,
@@ -553,6 +902,7 @@
         },
         {
           "path": "racks/m466l/ceiling_dbtp",
+          "group": "parameter",
           "kind": "number",
           "min": -12.0,
           "max": 0.0,
@@ -561,6 +911,7 @@
         },
         {
           "path": "racks/m466l/drive_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -569,10 +920,12 @@
         },
         {
           "path": "racks/m466l/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466l/lim_rls_s",
+          "group": "parameter",
           "kind": "number",
           "min": 0.1,
           "max": 5.0,
@@ -581,6 +934,7 @@
         },
         {
           "path": "racks/m466l/lim_thld_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -589,10 +943,12 @@
         },
         {
           "path": "racks/m466l/link",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466l/lookahead_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 0.5,
           "max": 5.0,
@@ -601,6 +957,7 @@
         },
         {
           "path": "racks/m466l/makeup_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -609,10 +966,12 @@
         },
         {
           "path": "racks/m466l/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466l/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -621,6 +980,7 @@
         },
         {
           "path": "racks/m466l/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -629,6 +989,7 @@
         },
         {
           "path": "racks/m466l/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -637,6 +998,7 @@
         },
         {
           "path": "racks/m466l/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -645,6 +1007,7 @@
         },
         {
           "path": "racks/m466l/release_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 10.0,
           "max": 1000.0,
@@ -653,6 +1016,7 @@
         },
         {
           "path": "racks/m466l/sens_db",
+          "group": "parameter",
           "kind": "number",
           "min": -8.0,
           "max": 10.0,
@@ -661,18 +1025,22 @@
         },
         {
           "path": "racks/m466l/tp",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466r/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466r/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466r/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -681,6 +1049,7 @@
         },
         {
           "path": "racks/m466r/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -689,6 +1058,7 @@
         },
         {
           "path": "racks/m466r/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -697,6 +1067,7 @@
         },
         {
           "path": "racks/m466r/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -705,6 +1076,7 @@
         },
         {
           "path": "racks/m466r/release_s",
+          "group": "parameter",
           "kind": "number",
           "min": 0.5,
           "max": 30.0,
@@ -713,6 +1085,7 @@
         },
         {
           "path": "racks/m466r/thld_db",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 0.0,
@@ -721,6 +1094,7 @@
         },
         {
           "path": "racks/m466r/window_s",
+          "group": "parameter",
           "kind": "number",
           "min": 0.1,
           "max": 10.0,
@@ -729,34 +1103,42 @@
         },
         {
           "path": "racks/m466s/adapt",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466s/hum",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466s/hum60",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466s/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466s/learn",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466s/nr",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466s/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466s/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -765,6 +1147,7 @@
         },
         {
           "path": "racks/m466s/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -773,6 +1156,7 @@
         },
         {
           "path": "racks/m466s/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -781,6 +1165,7 @@
         },
         {
           "path": "racks/m466s/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -789,6 +1174,7 @@
         },
         {
           "path": "racks/m466s/reduction_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 40.0,
@@ -797,6 +1183,7 @@
         },
         {
           "path": "racks/m466s/rls_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 10.0,
           "max": 1000.0,
@@ -805,6 +1192,7 @@
         },
         {
           "path": "racks/m466s/smooth",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -813,6 +1201,7 @@
         },
         {
           "path": "racks/m466s/thld_db",
+          "group": "parameter",
           "kind": "number",
           "min": -10.0,
           "max": 20.0,
@@ -821,6 +1210,7 @@
         },
         {
           "path": "racks/m466x/bands",
+          "group": "parameter",
           "kind": "number",
           "min": 3.0,
           "max": 5.0,
@@ -829,26 +1219,32 @@
         },
         {
           "path": "racks/m466x/bypass_1",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466x/bypass_2",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466x/bypass_3",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466x/bypass_4",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466x/bypass_5",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466x/ceiling_dbtp",
+          "group": "parameter",
           "kind": "number",
           "min": -12.0,
           "max": 0.0,
@@ -857,6 +1253,7 @@
         },
         {
           "path": "racks/m466x/corner_1_hz",
+          "group": "parameter",
           "kind": "number",
           "min": 20.0,
           "max": 20000.0,
@@ -865,6 +1262,7 @@
         },
         {
           "path": "racks/m466x/corner_2_hz",
+          "group": "parameter",
           "kind": "number",
           "min": 20.0,
           "max": 20000.0,
@@ -873,6 +1271,7 @@
         },
         {
           "path": "racks/m466x/corner_3_hz",
+          "group": "parameter",
           "kind": "number",
           "min": 20.0,
           "max": 20000.0,
@@ -881,6 +1280,7 @@
         },
         {
           "path": "racks/m466x/corner_4_hz",
+          "group": "parameter",
           "kind": "number",
           "min": 20.0,
           "max": 20000.0,
@@ -889,10 +1289,12 @@
         },
         {
           "path": "racks/m466x/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466x/link",
+          "group": "parameter",
           "kind": "enum",
           "options": [
             "mono",
@@ -902,6 +1304,7 @@
         },
         {
           "path": "racks/m466x/lookahead_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 0.5,
           "max": 5.0,
@@ -910,6 +1313,7 @@
         },
         {
           "path": "racks/m466x/makeup_1_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -918,6 +1322,7 @@
         },
         {
           "path": "racks/m466x/makeup_2_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -926,6 +1331,7 @@
         },
         {
           "path": "racks/m466x/makeup_3_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -934,6 +1340,7 @@
         },
         {
           "path": "racks/m466x/makeup_4_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -942,6 +1349,7 @@
         },
         {
           "path": "racks/m466x/makeup_5_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -950,10 +1358,12 @@
         },
         {
           "path": "racks/m466x/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466x/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -962,6 +1372,7 @@
         },
         {
           "path": "racks/m466x/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -970,6 +1381,7 @@
         },
         {
           "path": "racks/m466x/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -978,6 +1390,7 @@
         },
         {
           "path": "racks/m466x/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -986,6 +1399,7 @@
         },
         {
           "path": "racks/m466x/release_1_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 10.0,
           "max": 1000.0,
@@ -994,6 +1408,7 @@
         },
         {
           "path": "racks/m466x/release_2_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 10.0,
           "max": 1000.0,
@@ -1002,6 +1417,7 @@
         },
         {
           "path": "racks/m466x/release_3_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 10.0,
           "max": 1000.0,
@@ -1010,6 +1426,7 @@
         },
         {
           "path": "racks/m466x/release_4_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 10.0,
           "max": 1000.0,
@@ -1018,6 +1435,7 @@
         },
         {
           "path": "racks/m466x/release_5_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 10.0,
           "max": 1000.0,
@@ -1026,26 +1444,32 @@
         },
         {
           "path": "racks/m466x/solo_1",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466x/solo_2",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466x/solo_3",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466x/solo_4",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466x/solo_5",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466x/threshold_1_db",
+          "group": "parameter",
           "kind": "number",
           "min": -30.0,
           "max": 0.0,
@@ -1054,6 +1478,7 @@
         },
         {
           "path": "racks/m466x/threshold_2_db",
+          "group": "parameter",
           "kind": "number",
           "min": -30.0,
           "max": 0.0,
@@ -1062,6 +1487,7 @@
         },
         {
           "path": "racks/m466x/threshold_3_db",
+          "group": "parameter",
           "kind": "number",
           "min": -30.0,
           "max": 0.0,
@@ -1070,6 +1496,7 @@
         },
         {
           "path": "racks/m466x/threshold_4_db",
+          "group": "parameter",
           "kind": "number",
           "min": -30.0,
           "max": 0.0,
@@ -1078,6 +1505,7 @@
         },
         {
           "path": "racks/m466x/threshold_5_db",
+          "group": "parameter",
           "kind": "number",
           "min": -30.0,
           "max": 0.0,
@@ -1086,6 +1514,7 @@
         },
         {
           "path": "racks/m467/attack_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 0.05,
           "max": 50.0,
@@ -1094,6 +1523,7 @@
         },
         {
           "path": "racks/m467/atten_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 50.0,
@@ -1102,6 +1532,7 @@
         },
         {
           "path": "racks/m467/comp_tie",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 2.0,
@@ -1110,14 +1541,17 @@
         },
         {
           "path": "racks/m467/fast",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m467/gate",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m467/hold_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 2000.0,
@@ -1126,10 +1560,12 @@
         },
         {
           "path": "racks/m467/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m467/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -1138,6 +1574,7 @@
         },
         {
           "path": "racks/m467/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -1146,6 +1583,7 @@
         },
         {
           "path": "racks/m467/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -1154,6 +1592,7 @@
         },
         {
           "path": "racks/m467/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -1162,6 +1601,7 @@
         },
         {
           "path": "racks/m467/rls_s",
+          "group": "parameter",
           "kind": "number",
           "min": 0.1,
           "max": 5.0,
@@ -1170,6 +1610,7 @@
         },
         {
           "path": "racks/m467/thld_db",
+          "group": "parameter",
           "kind": "number",
           "min": -50.0,
           "max": 0.0,
@@ -1178,6 +1619,7 @@
         },
         {
           "path": "racks/m467e/attack_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 0.1,
           "max": 50.0,
@@ -1186,18 +1628,22 @@
         },
         {
           "path": "racks/m467e/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m467e/link",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m467e/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m467e/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -1206,6 +1652,7 @@
         },
         {
           "path": "racks/m467e/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -1214,6 +1661,7 @@
         },
         {
           "path": "racks/m467e/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -1222,6 +1670,7 @@
         },
         {
           "path": "racks/m467e/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -1230,6 +1679,7 @@
         },
         {
           "path": "racks/m467e/range_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 80.0,
@@ -1238,6 +1688,7 @@
         },
         {
           "path": "racks/m467e/ratio",
+          "group": "parameter",
           "kind": "number",
           "min": 1.5,
           "max": 4.0,
@@ -1246,6 +1697,7 @@
         },
         {
           "path": "racks/m467e/release_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 10.0,
           "max": 2000.0,
@@ -1254,6 +1706,7 @@
         },
         {
           "path": "racks/m467e/thld_db",
+          "group": "parameter",
           "kind": "number",
           "min": -80.0,
           "max": 0.0,
